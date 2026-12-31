@@ -148,8 +148,8 @@ function isAllowedOrigin(origin: string): boolean {
 }
 
 function redisConfig(): { url: string; token: string } | null {
-  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  const url = (process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL)?.trim();
+  const token = (process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN)?.trim();
   if (!url || !token) return null;
   return { url: url.replace(/\/+$/, ""), token };
 }
@@ -162,6 +162,10 @@ export function isPersistentStoreConfigured(): boolean {
   return redisConfig() !== null;
 }
 
+export function getStorageMode(): "redis" | "shared-memory" {
+  return redisConfig() ? "redis" : "shared-memory";
+}
+
 export async function loadSession(sessionId: string): Promise<TunnelSessionState> {
   const redis = redisConfig();
   if (redis) {
@@ -172,12 +176,15 @@ export async function loadSession(sessionId: string): Promise<TunnelSessionState
       if (resp.ok) {
         const data = (await resp.json()) as { result?: string | null };
         if (typeof data.result === "string" && data.result.length > 0) {
-          return JSON.parse(data.result) as TunnelSessionState;
+          const parsed = JSON.parse(data.result) as TunnelSessionState;
+          memorySessions().set(sessionId, parsed);
+          return parsed;
         }
         return emptySession(sessionId);
       }
-    } catch {
-      // Fall back to in-memory store if Redis is unreachable
+      console.error(`[store] Redis GET failed: HTTP ${resp.status}`);
+    } catch (err) {
+      console.error("[store] Redis GET error:", err instanceof Error ? err.message : String(err));
     }
   }
   return memorySessions().get(sessionId) ?? emptySession(sessionId);
@@ -199,16 +206,22 @@ export async function saveSession(state: TunnelSessionState): Promise<void> {
   const redis = redisConfig();
   if (redis) {
     try {
-      await fetch(`${redis.url}/setex/${encodeURIComponent(redisKey(state.sessionId))}/${SESSION_TTL_SECONDS}`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${redis.token}`,
-          "Content-Type": "text/plain",
-        },
-        body: serialized,
-      });
-    } catch {
-      // Memory copy already updated
+      const resp = await fetch(
+        `${redis.url}/setex/${encodeURIComponent(redisKey(state.sessionId))}/${SESSION_TTL_SECONDS}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${redis.token}`,
+            "Content-Type": "text/plain",
+          },
+          body: serialized,
+        }
+      );
+      if (!resp.ok) {
+        console.error(`[store] Redis SETEX failed: HTTP ${resp.status}`);
+      }
+    } catch (err) {
+      console.error("[store] Redis SETEX error:", err instanceof Error ? err.message : String(err));
     }
   }
 }

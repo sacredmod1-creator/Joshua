@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { CONFIG } from "../lib/config.js";
-import { applyCorsHeaders } from "../lib/store.js";
+import { CONFIG } from "../config.js";
+import { applyCorsHeaders } from "../store.js";
 
-export default function handler(req: VercelRequest, res: VercelResponse): void {
+export function handleUpdate(req: VercelRequest, res: VercelResponse): void {
   applyCorsHeaders(req, res, "GET, OPTIONS");
   if (req.method === "OPTIONS") {
     res.status(204).end();

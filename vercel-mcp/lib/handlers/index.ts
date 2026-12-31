@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { CONFIG } from "../lib/config.js";
-import { isAuthRequired, isPersistentStoreConfigured } from "../lib/store.js";
-import { MCP_TOOLS } from "../lib/mcp-tools.js";
+import { CONFIG } from "../config.js";
+import { isAuthRequired, isPersistentStoreConfigured } from "../store.js";
+import { MCP_TOOLS } from "../mcp-tools.js";
 
 function escapeHtml(value: string): string {
   return value
@@ -12,9 +12,9 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
-export default function handler(_req: VercelRequest, res: VercelResponse): void {
+export function handleIndex(_req: VercelRequest, res: VercelResponse): void {
   const authLabel = isAuthRequired() ? "Token required" : "Open preview mode";
-  const storeLabel = isPersistentStoreConfigured() ? "Upstash Redis" : "In-memory (ephemeral)";
+  const storeLabel = isPersistentStoreConfigured() ? "Redis (Persistent)" : "Shared memory (Single-instance)";
   const serverName = escapeHtml(CONFIG.server.name);
   const appName = escapeHtml(CONFIG.app.name);
   const domain = escapeHtml(CONFIG.server.domain);

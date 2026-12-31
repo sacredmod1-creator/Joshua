@@ -66,6 +66,7 @@ data class HealthCheckResult(
     val toolCount: Int = 0,
     val authRequired: Boolean = false,
     val persistentStore: Boolean = false,
+    val storageMode: String = "",
     val latencyMs: Long = 0L,
     val error: String? = null,
 )
@@ -73,6 +74,8 @@ data class HealthCheckResult(
 data class PollResult(
     val ok: Boolean,
     val commands: List<TunnelCommand> = emptyList(),
+    val hasProjectSnapshot: Boolean = false,
+    val storageMode: String = "",
     val latencyMs: Long = 0L,
     val error: String? = null,
 )
@@ -81,6 +84,8 @@ data class PushResult(
     val ok: Boolean,
     val layerCount: Int = 0,
     val pendingCommands: Int = 0,
+    val hasProjectSnapshot: Boolean = false,
+    val storageMode: String = "",
     val latencyMs: Long = 0L,
     val error: String? = null,
 )
@@ -109,12 +114,27 @@ object TunnelClient {
     fun normalizeBaseUrl(raw: String): String {
         val trimmed = raw.trim().trimEnd('/')
         if (trimmed.isEmpty()) return DEFAULT_MCP_SERVER_URL
-        return if (trimmed.startsWith("https://", ignoreCase = true) ||
+        val withScheme = if (trimmed.startsWith("https://", ignoreCase = true) ||
             trimmed.startsWith("http://", ignoreCase = true)
         ) {
             trimmed
         } else {
             "https://$trimmed"
+        }
+        return try {
+            val uri = URI(withScheme)
+            val scheme = uri.scheme?.lowercase() ?: "https"
+            val authority = uri.rawAuthority ?: return withScheme
+            var path = (uri.rawPath ?: "").trimEnd('/')
+            for (suffix in listOf("/api/mcp", "/api/tunnel", "/api/health", "/api/update", "/mcp", "/tunnel", "/health", "/update")) {
+                if (path.endsWith(suffix, ignoreCase = true)) {
+                    path = path.dropLast(suffix.length).trimEnd('/')
+                    break
+                }
+            }
+            if (path.isEmpty()) "$scheme://$authority" else "$scheme://$authority$path"
+        } catch (_: Exception) {
+            withScheme
         }
     }
 
@@ -254,6 +274,7 @@ object TunnelClient {
                 toolCount = obj["toolCount"]?.jsonPrimitive?.intOrNull ?: 0,
                 authRequired = obj["authRequired"]?.jsonPrimitive?.booleanOrNull ?: false,
                 persistentStore = obj["persistentStore"]?.jsonPrimitive?.booleanOrNull ?: false,
+                storageMode = obj["storageMode"]?.jsonPrimitive?.content.orEmpty(),
                 latencyMs = latency,
             )
         } catch (e: Exception) {
@@ -296,6 +317,8 @@ object TunnelClient {
                 ok = obj["ok"]?.jsonPrimitive?.booleanOrNull ?: true,
                 layerCount = obj["layerCount"]?.jsonPrimitive?.intOrNull ?: 0,
                 pendingCommands = obj["pendingCommands"]?.jsonPrimitive?.intOrNull ?: 0,
+                hasProjectSnapshot = obj["hasProjectSnapshot"]?.jsonPrimitive?.booleanOrNull ?: true,
+                storageMode = obj["storageMode"]?.jsonPrimitive?.content.orEmpty(),
                 latencyMs = latency,
             )
         } catch (e: Exception) {
@@ -336,7 +359,13 @@ object TunnelClient {
             val obj = json.parseToJsonElement(body).jsonObject
             val arr = obj["commands"]?.jsonArray ?: JsonArray(emptyList())
             val commands = arr.mapNotNull { el -> parseCommand(el) }
-            PollResult(ok = true, commands = commands, latencyMs = latency)
+            PollResult(
+                ok = true,
+                commands = commands,
+                hasProjectSnapshot = obj["hasProjectSnapshot"]?.jsonPrimitive?.booleanOrNull ?: false,
+                storageMode = obj["storageMode"]?.jsonPrimitive?.content.orEmpty(),
+                latencyMs = latency,
+            )
         } catch (e: Exception) {
             PollResult(
                 ok = false,

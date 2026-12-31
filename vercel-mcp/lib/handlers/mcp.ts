@@ -1,14 +1,15 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { CONFIG } from "../lib/config.js";
+import { CONFIG } from "../config.js";
 import {
   applyCorsHeaders,
   getSessionIdFromRequest,
+  getStorageMode,
   isRecord,
   loadSession,
   readBodyObject,
   verifyRequestAuth,
-} from "../lib/store.js";
-import { executeMcpTool, MCP_TOOLS } from "../lib/mcp-tools.js";
+} from "../store.js";
+import { executeMcpTool, MCP_TOOLS } from "../mcp-tools.js";
 
 interface JsonRpcRequest {
   jsonrpc?: string;
@@ -25,7 +26,7 @@ function rpcError(id: string | number | null, code: number, message: string) {
   return { jsonrpc: "2.0", id, error: { code, message } };
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
+export async function handleMcp(req: VercelRequest, res: VercelResponse): Promise<void> {
   applyCorsHeaders(req, res, "GET, POST, OPTIONS");
   if (req.method === "OPTIONS") {
     res.status(204).end();
@@ -37,6 +38,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       name: CONFIG.server.service,
       version: CONFIG.server.version,
       transport: "streamable-http",
+      storageMode: getStorageMode(),
       endpoint: `https://${CONFIG.server.domain}${CONFIG.server.endpoints.mcp}`,
       instructions: "Send MCP JSON-RPC 2.0 requests via HTTP POST to this endpoint.",
       tools: MCP_TOOLS.map((t) => t.name),
@@ -66,7 +68,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  // Notifications have no id and expect HTTP 202 with no body per MCP spec
   if (method.startsWith("notifications/")) {
     res.status(202).end();
     return;

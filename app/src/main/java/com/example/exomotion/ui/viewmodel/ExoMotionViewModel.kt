@@ -105,6 +105,9 @@ data class ExoMotionUiState(
     val tunnelAuthRequired: Boolean = false,
     val tunnelBusy: Boolean = false,
     val tunnelCommandsExecuted: Int = 0,
+    val tunnelLastSyncedTitle: String? = null,
+    val tunnelLastSyncedLayers: Int = 0,
+    val tunnelStorageMode: String = "",
     val tunnelLogs: List<TunnelLogEntry> = emptyList(),
     // Embedded Local MCP Server state (original ExoMotion style)
     val localMcpState: LocalMcpServerState = LocalMcpServerState.Stopped,
@@ -524,6 +527,9 @@ class ExoMotionViewModel(application: Application) : AndroidViewModel(applicatio
 
             // Initial project sync
             val initialSnapshot = currentProjectSnapshot()
+            var syncedTitle: String? = null
+            var syncedLayers = 0
+            var storageMode = health.storageMode
             if (initialSnapshot != null) {
                 val push = TunnelClient.pushProjectState(cleanUrl, cleanSession, cleanToken, initialSnapshot)
                 if (!push.ok) {
@@ -538,6 +544,9 @@ class ExoMotionViewModel(application: Application) : AndroidViewModel(applicatio
                     appendTunnelLog("Initial sync failed: $err", isError = true)
                     return@launch
                 }
+                syncedTitle = _state.value.activeProject?.title
+                syncedLayers = push.layerCount
+                if (push.storageMode.isNotBlank()) storageMode = push.storageMode
             }
 
             _state.update {
@@ -547,19 +556,35 @@ class ExoMotionViewModel(application: Application) : AndroidViewModel(applicatio
                     tunnelLatencyMs = health.latencyMs,
                     tunnelToolCount = health.toolCount.coerceAtLeast(1),
                     tunnelAuthRequired = health.authRequired,
-                    tunnelStatusText = "Live · session '$cleanSession'",
+                    tunnelLastSyncedTitle = syncedTitle,
+                    tunnelLastSyncedLayers = syncedLayers,
+                    tunnelStorageMode = storageMode,
+                    tunnelStatusText = if (syncedTitle != null) {
+                        "Live · '$cleanSession' · synced"
+                    } else {
+                        "Live · '$cleanSession' (no project open)"
+                    },
                 )
             }
-            appendTunnelLog("Connected to $cleanUrl (session: $cleanSession)")
-            postStatus("MCP tunnel connected")
+            appendTunnelLog(
+                if (syncedTitle != null) {
+                    "Connected & synced \"$syncedTitle\" ($syncedLayers layers, session: $cleanSession)"
+                } else {
+                    "Connected (session: $cleanSession) — open a project to sync snapshot"
+                },
+            )
+            postStatus(if (syncedTitle != null) "MCP tunnel connected & synced" else "MCP tunnel connected")
 
             var consecutiveFailures = 0
             while (_state.value.tunnelState == TunnelConnectionState.Connected) {
+                val snapBeforePoll = currentProjectSnapshot()
+                val titleBeforePoll = _state.value.activeProject?.title
+                val layerCountBeforePoll = _state.value.activeProject?.layers?.size ?: 0
                 val poll = TunnelClient.pollCommands(
                     serverUrl = cleanUrl,
                     sessionId = cleanSession,
                     token = cleanToken,
-                    snapshot = currentProjectSnapshot(),
+                    snapshot = snapBeforePoll,
                 )
                 if (!poll.ok) {
                     consecutiveFailures++
@@ -576,10 +601,27 @@ class ExoMotionViewModel(application: Application) : AndroidViewModel(applicatio
                     }
                 } else {
                     consecutiveFailures = 0
+                    val updatedTitle = if (snapBeforePoll != null && poll.hasProjectSnapshot) {
+                        titleBeforePoll
+                    } else {
+                        _state.value.tunnelLastSyncedTitle
+                    }
+                    val updatedLayers = if (snapBeforePoll != null && poll.hasProjectSnapshot) {
+                        layerCountBeforePoll
+                    } else {
+                        _state.value.tunnelLastSyncedLayers
+                    }
                     _state.update {
                         it.copy(
                             tunnelLatencyMs = poll.latencyMs,
-                            tunnelStatusText = "Live · session '$cleanSession' · ${poll.latencyMs}ms",
+                            tunnelLastSyncedTitle = updatedTitle,
+                            tunnelLastSyncedLayers = updatedLayers,
+                            tunnelStorageMode = poll.storageMode.ifBlank { it.tunnelStorageMode },
+                            tunnelStatusText = if (poll.hasProjectSnapshot) {
+                                "Live · '$cleanSession' · ${poll.latencyMs}ms"
+                            } else {
+                                "Live · '$cleanSession' (no snapshot)"
+                            },
                         )
                     }
                     if (poll.commands.isNotEmpty()) {
@@ -608,7 +650,23 @@ class ExoMotionViewModel(application: Application) : AndroidViewModel(applicatio
         appendTunnelLog("Tunnel disconnected")
     }
 
-    fun syncProjectToTunnel() {
+    fun syncProjectToTunnel(
+        serverUrl: String = _state.value.prefs.tunnelServerUrl,
+        sessionId: String = _state.value.prefs.tunnelSessionId,
+        token: String = _state.value.prefs.tunnelToken,
+    ) {
+        val urlErr = TunnelClient.validateServerUrl(serverUrl)
+        if (urlErr != null) {
+            appendTunnelLog("Sync failed: $urlErr", isError = true)
+            postStatus(urlErr)
+            return
+        }
+        val sessionErr = TunnelClient.validateSessionId(sessionId)
+        if (sessionErr != null) {
+            appendTunnelLog("Sync failed: $sessionErr", isError = true)
+            postStatus(sessionErr)
+            return
+        }
         val st = _state.value
         val snapshot = currentProjectSnapshot()
         if (snapshot == null) {
@@ -616,17 +674,29 @@ class ExoMotionViewModel(application: Application) : AndroidViewModel(applicatio
             appendTunnelLog("Sync skipped: no active project open", isError = true)
             return
         }
+        val cleanUrl = TunnelClient.normalizeBaseUrl(serverUrl)
+        val cleanSession = sessionId.trim()
+        val cleanToken = token.trim()
         viewModelScope.launch {
             _state.update { it.copy(tunnelBusy = true) }
+            prefsRepo.saveTunnelConfig(cleanUrl, cleanSession, cleanToken)
             val result = TunnelClient.pushProjectState(
-                serverUrl = st.prefs.tunnelServerUrl,
-                sessionId = st.prefs.tunnelSessionId,
-                token = st.prefs.tunnelToken,
+                serverUrl = cleanUrl,
+                sessionId = cleanSession,
+                token = cleanToken,
                 snapshot = snapshot,
             )
-            _state.update { it.copy(tunnelBusy = false, tunnelLatencyMs = result.latencyMs) }
+            _state.update {
+                it.copy(
+                    tunnelBusy = false,
+                    tunnelLatencyMs = result.latencyMs,
+                    tunnelLastSyncedTitle = if (result.ok && result.hasProjectSnapshot) st.activeProject?.title else it.tunnelLastSyncedTitle,
+                    tunnelLastSyncedLayers = if (result.ok && result.hasProjectSnapshot) result.layerCount else it.tunnelLastSyncedLayers,
+                    tunnelStorageMode = result.storageMode.ifBlank { it.tunnelStorageMode },
+                )
+            }
             if (result.ok) {
-                appendTunnelLog("Synced \"${st.activeProject?.title}\" (${result.layerCount} layers, ${result.latencyMs}ms)")
+                appendTunnelLog("Synced \"${st.activeProject?.title}\" (${result.layerCount} layers, session: $cleanSession, ${result.latencyMs}ms)")
                 postStatus("Synced project to MCP server")
             } else {
                 val err = result.error ?: "Sync failed"

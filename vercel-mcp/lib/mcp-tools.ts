@@ -1,5 +1,5 @@
 import { CONFIG } from "./config.js";
-import { enqueueCommand, loadSession, TunnelSessionState } from "./store.js";
+import { enqueueCommand, getStorageMode, loadSession, TunnelSessionState } from "./store.js";
 
 export interface McpToolDef {
   name: string;
@@ -210,8 +210,12 @@ function errorResult(message: string): { content: Array<{ type: "text"; text: st
 }
 
 export function buildTunnelStatusSummary(session: TunnelSessionState) {
-  const ageMs = session.lastHeartbeatMs > 0 ? Date.now() - session.lastHeartbeatMs : null;
-  const online = ageMs !== null && ageMs < 20_000;
+  const now = Date.now();
+  const ageMs = session.lastHeartbeatMs > 0 ? now - session.lastHeartbeatMs : null;
+  const projectAgeMs = session.project?.updatedAtMs ? now - session.project.updatedAtMs : null;
+  // 60s window prevents false offline flips when users briefly switch to an AI app on Android
+  const online = ageMs !== null && ageMs < 60_000;
+  const storageMode = getStorageMode();
   return {
     sessionId: session.sessionId,
     deviceOnline: online,
@@ -219,7 +223,13 @@ export function buildTunnelStatusSummary(session: TunnelSessionState) {
     clientLabel: session.clientLabel,
     hasProjectSnapshot: session.project !== null,
     activeProjectTitle: session.project?.title ?? null,
+    activeLayerCount: session.project?.layers.length ?? 0,
+    lastProjectSyncAgeSec: projectAgeMs === null ? null : Math.round(projectAgeMs / 1000),
     pendingCommands: session.queue.length,
+    storageMode,
+    warning: storageMode === "shared-memory" && !online
+      ? "Running in single-instance shared memory (no Redis configured). If Vercel cold-started or scaled across instances, reconnect EmoMotion and tap Sync Project."
+      : null,
     recentResults: session.results.slice(-10),
   };
 }

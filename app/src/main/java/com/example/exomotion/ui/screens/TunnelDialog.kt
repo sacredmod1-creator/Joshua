@@ -93,7 +93,7 @@ fun TunnelDialog(
     onConnect: (serverUrl: String, sessionId: String, token: String) -> Unit,
     onDisconnect: () -> Unit,
     onTestConnection: (serverUrl: String, sessionId: String, token: String) -> Unit,
-    onSyncProject: () -> Unit,
+    onSyncProject: (serverUrl: String, sessionId: String, token: String) -> Unit,
     onStartLocalServer: (LocalMcpConfig) -> Unit,
     onStopLocalServer: () -> Unit,
     onRegenerateLocalToken: (LocalMcpConfig) -> Unit,
@@ -425,15 +425,27 @@ fun TunnelDialog(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    text = "${state.tunnelCommandsExecuted} MCP cmds executed" +
-                                        (state.tunnelLatencyMs?.let { " · ${it}ms" } ?: ""),
+                                    text = buildString {
+                                        if (state.tunnelLastSyncedTitle != null) {
+                                            append("Synced \"${state.tunnelLastSyncedTitle}\" (${state.tunnelLastSyncedLayers})")
+                                        } else {
+                                            append("Not synced yet")
+                                        }
+                                        append(" · ${state.tunnelCommandsExecuted} cmds")
+                                        state.tunnelLatencyMs?.let { append(" · ${it}ms") }
+                                        if (state.tunnelStorageMode.isNotBlank()) {
+                                            append(" · ${state.tunnelStorageMode}")
+                                        }
+                                    },
                                     fontFamily = JetBrainsMonoFontFamily,
-                                    fontSize = 11.sp,
-                                    color = palette.textMuted,
+                                    fontSize = 10.sp,
+                                    color = if (state.tunnelLastSyncedTitle != null) palette.mint else palette.textMuted,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
                                 )
                             }
                             TextButton(
-                                onClick = onSyncProject,
+                                onClick = { onSyncProject(serverUrl, sessionId, token) },
                                 enabled = state.activeProject != null && !state.tunnelBusy,
                                 modifier = Modifier.testTag("tunnel_sync_button"),
                             ) {

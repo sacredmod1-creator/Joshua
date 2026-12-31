@@ -6,11 +6,15 @@
     }
   },
   "rewrites": [
-    { "source": "/mcp", "destination": "/api/mcp" },
-    { "source": "/tunnel", "destination": "/api/tunnel" },
-    { "source": "/health", "destination": "/api/health" },
-    { "source": "/update", "destination": "/api/update" },
-    { "source": "/", "destination": "/api/index" }
+    { "source": "/api/mcp", "destination": "/api/server?__route=mcp" },
+    { "source": "/mcp", "destination": "/api/server?__route=mcp" },
+    { "source": "/api/tunnel", "destination": "/api/server?__route=tunnel" },
+    { "source": "/tunnel", "destination": "/api/server?__route=tunnel" },
+    { "source": "/api/health", "destination": "/api/server?__route=health" },
+    { "source": "/health", "destination": "/api/server?__route=health" },
+    { "source": "/api/update", "destination": "/api/server?__route=update" },
+    { "source": "/update", "destination": "/api/server?__route=update" },
+    { "source": "/", "destination": "/api/server?__route=index" }
   ],
   "headers": [
     {

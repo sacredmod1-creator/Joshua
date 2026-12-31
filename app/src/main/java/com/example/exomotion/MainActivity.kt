@@ -350,7 +350,7 @@ private fun ExoMotionApp(viewModel: ExoMotionViewModel) {
             onConnect = { url, sessionId, token -> viewModel.connectTunnel(url, sessionId, token) },
             onDisconnect = { viewModel.disconnectTunnel() },
             onTestConnection = { url, sessionId, token -> viewModel.testTunnelConnection(url, sessionId, token) },
-            onSyncProject = { viewModel.syncProjectToTunnel() },
+            onSyncProject = { url, sessionId, token -> viewModel.syncProjectToTunnel(url, sessionId, token) },
             onStartLocalServer = { cfg -> viewModel.startLocalMcpServer(cfg) },
             onStopLocalServer = { viewModel.stopLocalMcpServer() },
             onRegenerateLocalToken = { cfg -> viewModel.regenerateLocalMcpToken(cfg) },

@@ -3,16 +3,17 @@ import {
   applyCorsHeaders,
   CommandResult,
   getSessionIdFromRequest,
+  getStorageMode,
   isRecord,
   loadSession,
   readBodyObject,
   sanitizeProjectSnapshot,
   saveSession,
   verifyRequestAuth,
-} from "../lib/store.js";
-import { buildTunnelStatusSummary } from "../lib/mcp-tools.js";
+} from "../store.js";
+import { buildTunnelStatusSummary } from "../mcp-tools.js";
 
-export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
+export async function handleTunnel(req: VercelRequest, res: VercelResponse): Promise<void> {
   applyCorsHeaders(req, res, "GET, POST, OPTIONS");
   if (req.method === "OPTIONS") {
     res.status(204).end();
@@ -70,8 +71,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
           ok: true,
           action: "push_state",
           sessionId,
+          deviceOnline: true,
+          hasProjectSnapshot: true,
+          projectTitle: snapshot.title,
           layerCount: snapshot.layers.length,
           pendingCommands: session.queue.length,
+          storageMode: getStorageMode(),
+          syncedAtMs: snapshot.updatedAtMs,
         });
         return;
       }
@@ -87,8 +93,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
           ok: true,
           action: "poll",
           sessionId,
+          deviceOnline: true,
+          hasProjectSnapshot: session.project !== null,
           commands,
           remainingQueue: session.queue.length,
+          storageMode: getStorageMode(),
           serverTimeMs: Date.now(),
         });
         return;

@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { CONFIG } from "../lib/config.js";
-import { applyCorsHeaders, isAuthRequired, isPersistentStoreConfigured } from "../lib/store.js";
-import { MCP_TOOLS } from "../lib/mcp-tools.js";
+import { CONFIG } from "../config.js";
+import { applyCorsHeaders, getStorageMode, isAuthRequired, isPersistentStoreConfigured } from "../store.js";
+import { MCP_TOOLS } from "../mcp-tools.js";
 
-export default function handler(req: VercelRequest, res: VercelResponse): void {
+export function handleHealth(req: VercelRequest, res: VercelResponse): void {
   applyCorsHeaders(req, res, "GET, OPTIONS");
   if (req.method === "OPTIONS") {
     res.status(204).end();
@@ -23,6 +23,8 @@ export default function handler(req: VercelRequest, res: VercelResponse): void {
     toolCount: MCP_TOOLS.length,
     authRequired: isAuthRequired(),
     persistentStore: isPersistentStoreConfigured(),
+    storageMode: getStorageMode(),
+    singleFunctionRouter: true,
     configSource: "config.json",
     timestampMs: Date.now(),
   });
