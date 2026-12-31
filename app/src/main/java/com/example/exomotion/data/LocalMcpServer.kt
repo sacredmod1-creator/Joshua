@@ -555,7 +555,7 @@ class LocalMcpServer(
 
         private val MCP_TOOLS_JSON: List<JsonObject> = listOf(
             toolDef("get_server_status", "Inspect the local EmoMotion MCP server and active project status."),
-            toolDef("check_app_update", "Query update endpoint metadata served by emomotion.vercel.app/api/update."),
+            toolDef("check_app_update", "Query update endpoint metadata served by emomotion-rho.vercel.app/api/update."),
             toolDef("get_project_state", "Get the active EmoMotion project snapshot directly from the editor."),
             toolDef("list_layers", "List all layers currently in the active EmoMotion project."),
             toolDef(

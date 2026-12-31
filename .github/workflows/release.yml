@@ -157,7 +157,7 @@ jobs:
           fi
           npm run typecheck
 
-      - name: Deploy to emomotion.vercel.app
+      - name: Deploy to emomotion-rho.vercel.app
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}

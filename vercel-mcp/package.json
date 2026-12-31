@@ -2,7 +2,7 @@
   "name": "emomotion-mcp-server",
   "version": "1.0.0",
   "private": true,
-  "description": "EmoMotion MCP Server & Tunnel Relay for Vercel (emomotion.vercel.app)",
+  "description": "EmoMotion MCP Server & Tunnel Relay for Vercel (emomotion-rho.vercel.app)",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",

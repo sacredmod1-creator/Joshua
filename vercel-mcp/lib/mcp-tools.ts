@@ -22,7 +22,7 @@ export const MCP_TOOLS: McpToolDef[] = [
   },
   {
     name: "check_app_update",
-    description: "Fetch the latest EmoMotion release manifest served by emomotion.vercel.app/api/update.",
+    description: "Fetch the latest EmoMotion release manifest served by emomotion-rho.vercel.app/api/update.",
     inputSchema: {
       type: "object",
       properties: {

@@ -25,7 +25,7 @@
     <string name="home_official_title">Stay connected</string>
     <string name="home_official_desc">MCP server tunnel, docs &amp; updates</string>
     <string name="home_official_site">EmoMotion MCP Server</string>
-    <string name="home_official_site_host">emomotion.vercel.app</string>
+    <string name="home_official_site_host">emomotion-rho.vercel.app</string>
     <string name="home_latest_projects">Latest projects</string>
     <string name="projects_your_projects">Your projects</string>
     <string name="projects_trash">Trash</string>
@@ -51,7 +51,7 @@
     <string name="cd_workspace_menu">Local workspace</string>
     <string name="cd_back">Back</string>
     <string name="tunnel_title">MCP Server Tunnel</string>
-    <string name="tunnel_subtitle">Connect EmoMotion to emomotion.vercel.app</string>
+    <string name="tunnel_subtitle">Connect EmoMotion to emomotion-rho.vercel.app</string>
     <string name="tunnel_connect">Connect Tunnel</string>
     <string name="tunnel_disconnect">Disconnect</string>
     <string name="tunnel_ping">Test Connection</string>

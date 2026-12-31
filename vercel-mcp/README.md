@@ -1,6 +1,6 @@
 # EmoMotion Vercel MCP Server
 
-Deployable serverless **MCP (Model Context Protocol)** server, Android device tunnel relay, and app update server designed for **`https://emomotion.vercel.app`**.
+Deployable serverless **MCP (Model Context Protocol)** server, Android device tunnel relay, and app update server designed for **`https://emomotion-rho.vercel.app`**.
 
 All non-secret configuration lives in **`config.json`** — no `.env` file is needed to deploy or publish app updates.
 
@@ -21,7 +21,7 @@ Edit `vercel-mcp/config.json` to change:
 - **Server & links**: `server.name`, `server.domain`, `server.version`, `server.endpoints`, and `app.facebookUrl`.
 - **Tunnel limits**: `tunnel.defaultSessionId`, `tunnel.maxQueueSize`, `tunnel.maxResultsSize`, `tunnel.maxProjectBytes`, and `tunnel.sessionTtlSeconds`.
 
-## Deploy to `emomotion.vercel.app`
+## Deploy to `emomotion-rho.vercel.app`
 
 ```bash
 cd vercel-mcp
@@ -29,7 +29,7 @@ npm install
 npx vercel --prod
 ```
 
-In **Vercel Dashboard → Project Settings → Domains**, bind `emomotion.vercel.app` (or name the project `emomotion`).
+In **Vercel Dashboard → Project Settings → Domains**, bind `emomotion-rho.vercel.app` (or name the project `emomotion-rho`).
 
 ## Optional Private Secrets (Vercel Environment Variables)
 
@@ -43,7 +43,7 @@ Keep private secrets out of `config.json`. Only if you want to lock down the tun
 {
   "mcpServers": {
     "emomotion": {
-      "url": "https://emomotion.vercel.app/api/mcp?session=default"
+      "url": "https://emomotion-rho.vercel.app/api/mcp?session=default"
     }
   }
 }

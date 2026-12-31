@@ -26,7 +26,7 @@ import java.net.HttpURLConnection
 import java.net.URI
 import java.net.URLEncoder
 
-const val DEFAULT_MCP_SERVER_URL = "https://emomotion.vercel.app"
+const val DEFAULT_MCP_SERVER_URL = "https://emomotion-rho.vercel.app"
 const val DEFAULT_TUNNEL_SESSION_ID = "default"
 
 private val SESSION_ID_REGEX = Regex("^[A-Za-z0-9_-]{3,64}$")
@@ -123,7 +123,7 @@ object TunnelClient {
         val uri = try {
             URI(normalized)
         } catch (_: Exception) {
-            return "Enter a valid server URL (e.g. https://emomotion.vercel.app)."
+            return "Enter a valid server URL (e.g. https://emomotion-rho.vercel.app)."
         }
         val scheme = uri.scheme?.lowercase() ?: return "Server URL must include https://."
         val host = uri.host?.lowercase() ?: return "Server URL is missing a valid hostname."

@@ -38,7 +38,7 @@ const DEFAULT_CONFIG: EmoMotionServerConfig = {
   server: {
     name: "EmoMotion MCP Server",
     service: "emomotion-mcp-server",
-    domain: "emomotion.vercel.app",
+    domain: "emomotion-rho.vercel.app",
     version: "1.0.0",
     endpoints: {
       mcp: "/api/mcp",
@@ -54,7 +54,7 @@ const DEFAULT_CONFIG: EmoMotionServerConfig = {
     latestVersionName: "1.1.6",
     minSupportedVersionCode: 1,
     forceUpdate: false,
-    downloadUrl: "https://emomotion.vercel.app/",
+    downloadUrl: "https://emomotion-rho.vercel.app/",
     releaseDate: "2026-12-30",
     releaseNotes: [],
   },

@@ -128,7 +128,7 @@ import com.example.exomotion.ui.theme.LocalExoPalette
 import com.example.exomotion.ui.theme.LoraFontFamily
 import com.example.exomotion.ui.viewmodel.ExoMotionUiState
 
-private const val OFFICIAL_SITE_URL = "https://emomotion.vercel.app/"
+private const val OFFICIAL_SITE_URL = "https://emomotion-rho.vercel.app/"
 
 private data class SocialLink(val label: String, val url: String, val drawableRes: Int)
 
@@ -1561,7 +1561,7 @@ fun SettingsSheetDialog(
                     ) {
                         Text("Check for Updates", style = MaterialTheme.typography.bodyLarge, color = palette.text, modifier = Modifier.weight(1f))
                         Text(
-                            text = "emomotion.vercel.app",
+                            text = "emomotion-rho.vercel.app",
                             fontFamily = JetBrainsMonoFontFamily,
                             fontSize = 10.sp,
                             color = palette.accent,
@@ -1665,7 +1665,7 @@ fun InfoModalDialog(
                             }
                         }
                         Text(
-                            "Motion editor with keyframes, easing curves, 250+ bundled effects, and a Vercel MCP server tunnel hosted at emomotion.vercel.app.",
+                            "Motion editor with keyframes, easing curves, 250+ bundled effects, and a Vercel MCP server tunnel hosted at emomotion-rho.vercel.app.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = palette.textMuted,
                         )
@@ -1755,7 +1755,7 @@ fun AppUpdateDialog(
                             color = palette.danger,
                         )
                         Text(
-                            text = "Make sure your Vercel server is deployed to emomotion.vercel.app.",
+                            text = "Make sure your Vercel server is deployed to emomotion-rho.vercel.app.",
                             style = MaterialTheme.typography.bodySmall,
                             color = palette.textMuted,
                         )

@@ -111,7 +111,7 @@ data class ExoMotionUiState(
     val localMcpEndpoint: String = "",
     val localMcpStatusText: String = "Stopped",
     val localMcpActiveToken: String = "",
-    // App update state (served from emomotion.vercel.app/api/update)
+    // App update state (served from emomotion-rho.vercel.app/api/update)
     val updateChecking: Boolean = false,
     val updateDialogOpen: Boolean = false,
     val updateInfo: AppUpdateInfo? = null,
