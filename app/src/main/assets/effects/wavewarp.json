@@ -1,0 +1,93 @@
+{
+ "id": "wavewarp",
+ "name": "Wave Warp",
+ "category": "distort",
+ "description": "Sample parallel waves. Adjust their spacing, displacement, phase and direction, then vary spacing or amplitude along the wave axis.",
+ "params": [
+  {
+   "id": "phase",
+   "label": "Phase",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 500.0,
+   "step": 0.01
+  },
+  {
+   "id": "a1d",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -1800.0,
+   "max": 1800.0,
+   "step": 0.5,
+   "unit": "angle"
+  },
+  {
+   "id": "m1",
+   "label": "Spacing",
+   "type": "float",
+   "default": 20.0,
+   "min": 0.0,
+   "max": 500.0,
+   "step": 0.1
+  },
+  {
+   "id": "m2",
+   "label": "Magnitude",
+   "type": "float",
+   "default": 4.0,
+   "min": 0.0,
+   "max": 30.0,
+   "step": 0.1
+  },
+  {
+   "id": "a2d",
+   "label": "Warp Angle",
+   "type": "angle",
+   "default": 90.0,
+   "min": -180.0,
+   "max": 180.0,
+   "unit": "angle"
+  },
+  {
+   "id": "damping",
+   "label": "Magnitude",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "dampingSpace",
+   "label": "Spacing",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "dampingOrigin",
+   "label": "Anchor",
+   "type": "float",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "screenSpace",
+   "label": "Screen Space",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "canonical": "com.alightcreative.effects.wavewarp2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/wavewarp2.html"
+}

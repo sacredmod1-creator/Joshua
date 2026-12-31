@@ -1,0 +1,57 @@
+{
+ "id": "streakstrips",
+ "name": "Streak Strips",
+ "category": "blur",
+ "since": "5.3.2",
+ "description": "Cuts the layer into parallel strips and stretches one line of the picture across each strip, like a glitchy scan.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Count",
+   "type": "float",
+   "default": 10.0,
+   "min": 0.5,
+   "max": 500.0,
+   "step": 0.1
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 45.0,
+   "min": 0.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "unit": "angle"
+  },
+  {
+   "id": "phase",
+   "label": "Phase",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1000.0,
+   "step": 0.01
+  },
+  {
+   "id": "maskToLayer",
+   "label": "Mask To Layer",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "unit": "percent",
+   "percent": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.streakstrips",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/blur/streakstrips.html",
+ "affinity": "media"
+}

@@ -1,0 +1,292 @@
+{
+ "id": "pagecurl",
+ "name": "Page Curl",
+ "category": "3d",
+ "since": "5.1.0",
+ "description": "Turns the layer like a page: a corner lifts and rolls over, showing the back of the page. Animate Progress to turn the page. With Follow Shape on, the page turns from the edges of what you can see, so a round picture or a 3D model curls from its own edge instead of an invisible box.",
+ "params": [
+  {
+   "id": "progress",
+   "label": "Progress",
+   "type": "float",
+   "default": 0.4,
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "radius",
+   "label": "Radius",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.0,
+   "max": 10.0,
+   "step": 0.001
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 38.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "strength",
+   "label": "Blur",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.01
+  },
+  {
+   "id": "backColor",
+   "label": "Color",
+   "type": "color",
+   "section": "back of layer",
+   "default": "#ff888888"
+  },
+  {
+   "id": "backAlpha",
+   "label": "Alpha",
+   "type": "float",
+   "section": "back of layer",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "backBlendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "section": "back of layer",
+   "default": 1,
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen"
+   ]
+  },
+  {
+   "id": "shineColor",
+   "label": "Color",
+   "type": "color",
+   "section": "shine",
+   "default": "#ffffffff"
+  },
+  {
+   "id": "shineAlpha",
+   "label": "Alpha",
+   "type": "float",
+   "section": "shine",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "shineSpec",
+   "label": "Specularity",
+   "type": "float",
+   "section": "shine",
+   "default": 30.0,
+   "min": 1.0,
+   "max": 150.0,
+   "step": 0.5
+  },
+  {
+   "id": "shineBlendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "section": "shine",
+   "default": 2,
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen"
+   ]
+  },
+  {
+   "id": "dropShadowColor",
+   "label": "Color",
+   "type": "color",
+   "section": "drop shadow",
+   "default": "#ff000000"
+  },
+  {
+   "id": "dropShadowAlpha",
+   "label": "Alpha",
+   "type": "float",
+   "section": "drop shadow",
+   "default": 0.8,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "softDropShadow",
+   "label": "Soft Edges",
+   "type": "switch",
+   "section": "drop shadow",
+   "default": true
+  },
+  {
+   "id": "frontShadowColor",
+   "label": "Color",
+   "type": "color",
+   "section": "front shadow",
+   "default": "#ffffffff"
+  },
+  {
+   "id": "frontShadowAlpha",
+   "label": "Alpha",
+   "type": "float",
+   "section": "front shadow",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "frontShadowBlendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "section": "front shadow",
+   "default": 2,
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen"
+   ]
+  },
+  {
+   "id": "shine",
+   "label": "Shine",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "hidden": true
+  },
+  {
+   "id": "shadow",
+   "label": "Shadow",
+   "type": "float",
+   "default": 0.8,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "hidden": true
+  },
+  {
+   "id": "follow",
+   "label": "Follow Shape",
+   "type": "switch",
+   "default": true,
+   "legacyDefault": false
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "when": {
+    "style": [
+     1
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "roll",
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "when": {
+    "roll": [
+     1
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "space",
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "when": {
+    "space": [
+     1
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "rollAlpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "when": {
+    "space": [
+     1
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "frontShadow",
+   "label": "Front Shadow",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "when": {
+    "space": [
+     1
+    ]
+   },
+   "hidden": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.pagecurl",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/3d/pagecurl.html"
+}

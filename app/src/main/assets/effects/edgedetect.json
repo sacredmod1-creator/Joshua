@@ -1,0 +1,37 @@
+{
+ "id": "edgedetect",
+ "name": "Find Edges",
+ "aliases": [
+  "Edge Detect"
+ ],
+ "category": "drawing",
+ "description": "Find luminance edges with a Sobel filter. Adjust smoothing and threshold or invert the result.",
+ "params": [
+  {
+   "id": "smoothing",
+   "label": "Smoothing",
+   "type": "float",
+   "default": 1.0,
+   "min": 1.0,
+   "max": 10.0,
+   "step": 0.01
+  },
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001
+  },
+  {
+   "id": "invert",
+   "label": "Invert",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "canonical": "com.alightcreative.effects.findedges",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/drawing/findedges.html"
+}

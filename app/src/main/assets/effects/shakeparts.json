@@ -1,0 +1,28 @@
+{
+ "id": "shakeparts",
+ "name": "Shake Parts",
+ "category": "move",
+ "description": "Jitter individual pieces of a vector path.",
+ "params": [
+  {
+   "id": "magnitude",
+   "label": "Magnitude",
+   "type": "float",
+   "default": 10.0,
+   "min": 0.0,
+   "max": 1000.0,
+   "step": 0.1
+  },
+  {
+   "id": "evolution",
+   "label": "Evolution",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 2000.0,
+   "step": 0.01
+  }
+ ],
+ "canonical": "com.alightcreative.effect.shakeparts",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/transform/shake-parts.html"
+}

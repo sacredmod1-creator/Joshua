@@ -1,0 +1,313 @@
+{
+ "id": "advancedchromakey",
+ "name": "Advanced Chroma Key",
+ "category": "key",
+ "since": "5.3.2",
+ "description": "Removes up to four colors at once. Each color can be removed (Exclude) or protected from the other keys (Include), with its own Threshold, Feather and Luma Sensitivity. Show Mask shows what is kept in red.",
+ "params": [
+  {
+   "id": "c1active",
+   "label": "Color 1",
+   "type": "switch",
+   "default": true
+  },
+  {
+   "id": "c1mode",
+   "label": "Mode",
+   "type": "choice",
+   "options": [
+    "Exclude",
+    "Include"
+   ],
+   "default": 0,
+   "when": {
+    "c1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c1color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FF00FF00",
+   "when": {
+    "c1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c1threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "when": {
+    "c1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c1feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.05,
+   "min": 0.0,
+   "max": 0.75,
+   "step": 0.001,
+   "when": {
+    "c1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c1luma",
+   "label": "Luma Sensitivity",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.01,
+   "max": 2.0,
+   "step": 0.001,
+   "when": {
+    "c1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c2active",
+   "label": "Color 2",
+   "type": "switch",
+   "default": true
+  },
+  {
+   "id": "c2mode",
+   "label": "Mode",
+   "type": "choice",
+   "options": [
+    "Exclude",
+    "Include"
+   ],
+   "default": 0,
+   "when": {
+    "c2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c2color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FF00FF00",
+   "when": {
+    "c2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c2threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "when": {
+    "c2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c2feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.05,
+   "min": 0.0,
+   "max": 0.75,
+   "step": 0.001,
+   "when": {
+    "c2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c2luma",
+   "label": "Luma Sensitivity",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.01,
+   "max": 2.0,
+   "step": 0.001,
+   "when": {
+    "c2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c3active",
+   "label": "Color 3",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "c3mode",
+   "label": "Mode",
+   "type": "choice",
+   "options": [
+    "Exclude",
+    "Include"
+   ],
+   "default": 0,
+   "when": {
+    "c3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c3color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FF00FF00",
+   "when": {
+    "c3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c3threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "when": {
+    "c3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c3feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.05,
+   "min": 0.0,
+   "max": 0.75,
+   "step": 0.001,
+   "when": {
+    "c3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c3luma",
+   "label": "Luma Sensitivity",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.01,
+   "max": 2.0,
+   "step": 0.001,
+   "when": {
+    "c3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c4active",
+   "label": "Color 4",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "c4mode",
+   "label": "Mode",
+   "type": "choice",
+   "options": [
+    "Exclude",
+    "Include"
+   ],
+   "default": 0,
+   "when": {
+    "c4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c4color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FF00FF00",
+   "when": {
+    "c4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c4threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "when": {
+    "c4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c4feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.05,
+   "min": 0.0,
+   "max": 0.75,
+   "step": 0.001,
+   "when": {
+    "c4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c4luma",
+   "label": "Luma Sensitivity",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.01,
+   "max": 2.0,
+   "step": 0.001,
+   "when": {
+    "c4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "showMask",
+   "label": "Show Mask",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "canonical": "com.alightcreative.effects.chromakey-adv",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/matte/chromakey-advanced.html"
+}

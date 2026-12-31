@@ -1,0 +1,88 @@
+{
+ "id": "colorbalance",
+ "name": "Color Balance",
+ "category": "color",
+ "description": "Adjust red, green and blue in shadows, midtones and highlights separately. Preserve luminance to isolate chroma.",
+ "params": [
+  {
+   "id": "crLow",
+   "label": "C/R",
+   "type": "float",
+   "default": 0.0,
+   "min": -100.0,
+   "max": 100.0
+  },
+  {
+   "id": "mgLow",
+   "label": "M/G",
+   "type": "float",
+   "default": 0.0,
+   "min": -100.0,
+   "max": 100.0
+  },
+  {
+   "id": "ybLow",
+   "label": "Y/B",
+   "type": "float",
+   "default": 0.0,
+   "min": -100.0,
+   "max": 100.0
+  },
+  {
+   "id": "crMid",
+   "label": "C/R",
+   "type": "float",
+   "default": 0.0,
+   "min": -100.0,
+   "max": 100.0
+  },
+  {
+   "id": "mgMid",
+   "label": "M/G",
+   "type": "float",
+   "default": 0.0,
+   "min": -100.0,
+   "max": 100.0
+  },
+  {
+   "id": "ybMid",
+   "label": "Y/B",
+   "type": "float",
+   "default": 0.0,
+   "min": -100.0,
+   "max": 100.0
+  },
+  {
+   "id": "crHigh",
+   "label": "C/R",
+   "type": "float",
+   "default": 0.0,
+   "min": -100.0,
+   "max": 100.0
+  },
+  {
+   "id": "mgHigh",
+   "label": "M/G",
+   "type": "float",
+   "default": 0.0,
+   "min": -100.0,
+   "max": 100.0
+  },
+  {
+   "id": "ybHigh",
+   "label": "Y/B",
+   "type": "float",
+   "default": 0.0,
+   "min": -100.0,
+   "max": 100.0
+  },
+  {
+   "id": "fixLum",
+   "label": "Preserve Luminance",
+   "type": "switch",
+   "default": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.colorbalance",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/colorbalance.html"
+}

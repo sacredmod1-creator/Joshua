@@ -1,0 +1,44 @@
+{
+ "id": "duotone",
+ "name": "Duotone",
+ "category": "color",
+ "description": "Applies a two-color gradient map based on luminance with contrast and amount controls.",
+ "params": [
+  {
+   "id": "contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.05
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.05
+  },
+  {
+   "id": "color1",
+   "label": "Shadow Color",
+   "type": "color",
+   "default": "#000000",
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "color2",
+   "label": "Highlight Color",
+   "type": "color",
+   "default": "#FFFFFF",
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  }
+ ]
+}

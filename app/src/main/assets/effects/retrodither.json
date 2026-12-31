@@ -1,0 +1,103 @@
+{
+ "id": "retrodither",
+ "name": "Retro Dither",
+ "category": "color",
+ "since": "4.3.0",
+ "description": "Maps blocks of pixels to the closest palette colors. Choose a dither pattern to simulate intermediate shades or enter a custom palette of six-digit hex colors.",
+ "params": [
+  {
+   "id": "palette",
+   "label": "Palette",
+   "type": "text",
+   "palette": true,
+   "default": "000000 1d2b53 7e2553 008751 ab5236 5f574f c2c3c7 fff1e8 ff004d ffa300 ffec27 00e436 29adff 83769c ff77a8 ffccaa"
+  },
+  {
+   "id": "pattern",
+   "label": "Dither",
+   "type": "choice",
+   "options": [
+    "None",
+    "Noise",
+    "Checker",
+    "Bayer 2x2",
+    "Bayer 3x3",
+    "Bayer 4x4",
+    "Bayer 8x8",
+    "Cluster Dot 4x4",
+    "Cluster Dot 8x8",
+    "Horizontal Lines",
+    "Vertical Lines",
+    "Diagonal Lines",
+    "Floyd-Steinberg",
+    "False Floyd-Steinberg",
+    "Sierra Lite",
+    "Fan",
+    "Shiau-Fan",
+    "Jarvis-Judice-Ninke",
+    "Stucki",
+    "Burkes",
+    "Sierra",
+    "Two-Row Sierra",
+    "Atkinson"
+   ],
+   "default": 5
+  },
+  {
+   "id": "dither",
+   "label": "Strength",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 2,
+   "step": 0.001,
+   "percent": true,
+   "when": {
+    "pattern": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   }
+  },
+  {
+   "id": "pixel",
+   "label": "Pixel Size",
+   "type": "float",
+   "default": 2,
+   "min": 1,
+   "max": 64,
+   "step": 1,
+   "slow": 5
+  },
+  {
+   "id": "alpha",
+   "label": "Mix",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true
+  }
+ ]
+}

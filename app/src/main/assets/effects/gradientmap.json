@@ -1,0 +1,22 @@
+{
+ "id": "gradientmap",
+ "name": "Gradient Map",
+ "category": "color",
+ "description": "Maps dark and bright pixels to the two chosen colors, interpolating between them by luminance.",
+ "params": [
+  {
+   "id": "color1",
+   "label": "Color 1",
+   "type": "color",
+   "default": "#FFEE5533"
+  },
+  {
+   "id": "color2",
+   "label": "Color 2",
+   "type": "color",
+   "default": "#FFFFEE88"
+  }
+ ],
+ "canonical": "com.alightcreative.gradientmap",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/gradientmap.html"
+}

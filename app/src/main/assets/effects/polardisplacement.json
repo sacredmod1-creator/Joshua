@@ -1,0 +1,94 @@
+{
+ "id": "polardisplacement",
+ "name": "Polar Displacement Map",
+ "category": "distort",
+ "since": "3.0.0",
+ "description": "Turns and pulls the layers behind this one around a center point by the layer's colors, then hides the layer.",
+ "params": [
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0,
+   "legacyDefault": 45,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5
+  },
+  {
+   "id": "reach",
+   "label": "Inset/Outset",
+   "type": "float",
+   "default": 0,
+   "min": -1000,
+   "max": 1000,
+   "step": 0.1,
+   "pixels": true
+  },
+  {
+   "id": "phi",
+   "label": "φ",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Lum",
+    "R",
+    "G",
+    "B",
+    "Alpha"
+   ]
+  },
+  {
+   "id": "rho",
+   "label": "ρ",
+   "type": "choice",
+   "default": 2,
+   "options": [
+    "Lum",
+    "R",
+    "G",
+    "B",
+    "Alpha"
+   ]
+  },
+  {
+   "id": "edges",
+   "label": "Edges",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Repeat",
+    "Mirror",
+    "Clear",
+    "Tile"
+   ]
+  },
+  {
+   "id": "center",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "fromCenter",
+   "label": "From Center",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "invert",
+   "label": "Invert",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "canonical": "com.alightcreative.effects.displacemaprad",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/displacemap-radial.html"
+}

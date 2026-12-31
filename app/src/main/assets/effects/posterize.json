@@ -1,0 +1,43 @@
+{
+ "id": "posterize",
+ "name": "Posterize",
+ "category": "color",
+ "description": "Cuts each color channel into a number of flat Steps, so smooth gradients turn into bands. Offset moves where the band edges fall.",
+ "params": [
+  {
+   "id": "levels",
+   "label": "Steps",
+   "type": "float",
+   "default": 10,
+   "min": 2,
+   "max": 255,
+   "step": 1
+  },
+  {
+   "id": "offset",
+   "label": "Offset",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.001
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  }
+ ],
+ "canonical": "com.alightcreative.effects.posterize",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/posterize.html"
+}

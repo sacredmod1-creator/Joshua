@@ -1,0 +1,55 @@
+{
+ "id": "darkglow",
+ "name": "Dark Glow",
+ "category": "color",
+ "since": "3.0.0",
+ "description": "Spreads the dark parts of the layer out over the bright ones, like a glow made of shadow.",
+ "params": [
+  {
+   "id": "strength",
+   "label": "Diffusion",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.005
+  },
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.3,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566"
+  },
+  {
+   "id": "blend",
+   "label": "Blend",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 0.75,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.darkglow",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/darkglow.html"
+}

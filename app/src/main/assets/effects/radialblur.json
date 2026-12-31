@@ -1,0 +1,34 @@
+{
+ "id": "radialblur",
+ "name": "Zoom Blur",
+ "category": "blur",
+ "description": "Average a trail of samples along rays from a center point. Adaptive scales sample length with distance.",
+ "params": [
+  {
+   "id": "centerPoint",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.15,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "adaptive",
+   "label": "Adaptive",
+   "type": "switch",
+   "default": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.zoomblur3",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/blur/zoomblur3.html"
+}

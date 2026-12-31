@@ -1,0 +1,69 @@
+{
+ "id": "chromaticvortexblur",
+ "name": "Chromatic Vortex Blur",
+ "category": "blur",
+ "description": "Spread the color channels along separate curved paths.",
+ "params": [
+  {
+   "id": "centerPoint",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.1,
+   "min": -0.5,
+   "max": 0.5,
+   "step": 0.001
+  },
+  {
+   "id": "radius",
+   "label": "Radius",
+   "type": "float",
+   "default": 0.3,
+   "min": 0.0,
+   "max": 0.8,
+   "step": 0.01
+  },
+  {
+   "id": "colorAberration",
+   "label": "Color Aberration",
+   "type": "float",
+   "default": 0.15,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "centerChannel",
+   "label": "Center",
+   "type": "choice",
+   "options": [
+    "R",
+    "G",
+    "B"
+   ],
+   "default": 1
+  },
+  {
+   "id": "mode",
+   "label": "Mode",
+   "type": "choice",
+   "options": [
+    "Mask",
+    "Luma",
+    "Light",
+    "Dark"
+   ],
+   "default": 2
+  }
+ ],
+ "canonical": "com.alightcreative.effects.chromaticvortexblur",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/blur/chromatic-vortexblur.html"
+}

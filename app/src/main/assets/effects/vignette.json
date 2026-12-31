@@ -1,0 +1,73 @@
+{
+ "id": "vignette",
+ "name": "Vignette",
+ "category": "key",
+ "description": "Darkens the layer toward its edges outside a rounded shape: Size sets the shape, Roundness how round it is, Feather how soft its edge is, Strength how dark it gets and Tint how much it takes on Color. Punch Out makes the edges transparent instead.",
+ "params": [
+  {
+   "id": "scale",
+   "label": "Size",
+   "type": "float",
+   "default": 0.95,
+   "min": 0.001,
+   "max": 2.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "roundness",
+   "label": "Roundness",
+   "type": "float",
+   "default": 1.5,
+   "min": 0.0,
+   "max": 9.9,
+   "step": 0.01,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.5,
+   "min": 0.001,
+   "max": 1.0,
+   "step": 0.001
+  },
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.8,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.005
+  },
+  {
+   "id": "tint",
+   "label": "Tint",
+   "type": "float",
+   "default": 0.2,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "overlaycolor",
+   "label": "Color",
+   "type": "color",
+   "default": "#FF000000"
+  },
+  {
+   "id": "punchout",
+   "label": "Punch Out",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "canonical": "com.alightcreative.effects.vignette",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/matte/vignette.html"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "timecode",
+ "name": "Timecode",
+ "category": "text",
+ "since": "3.0.0",
+ "description": "Replaces the text of a layer with a running clock of the layer or project time. Start At and a negative Speed make a countdown.",
+ "params": [
+  {
+   "id": "rel",
+   "label": "Relative",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "frames",
+   "label": "Frames",
+   "type": "switch",
+   "default": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.timecode",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/text/timecode.html",
+ "affinity": "text!"
+}

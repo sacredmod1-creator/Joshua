@@ -1,0 +1,179 @@
+{
+ "id": "glass",
+ "name": "Glass",
+ "category": "distort",
+ "since": "3.0.0",
+ "description": "Turns the layer's shape into beveled glass that bends the layers behind it, with a highlight along the rim. Light Soft shows the layer at Fill and lights the glass with Color, brightest along the inner edge of the bevel that faces the light.",
+ "params": [
+  {
+   "id": "blur",
+   "label": "Bevel",
+   "type": "float",
+   "default": 24,
+   "min": 0,
+   "max": 300,
+   "step": 0.1,
+   "pixels": true,
+   "hidden": true
+  },
+  {
+   "id": "refraction",
+   "label": "Refraction",
+   "type": "float",
+   "default": 30,
+   "min": -300,
+   "max": 300,
+   "step": 0.1,
+   "pixels": true,
+   "hidden": true
+  },
+  {
+   "id": "angle",
+   "label": "Light Angle",
+   "type": "angle",
+   "default": 45,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5
+  },
+  {
+   "id": "highlight",
+   "label": "Highlight",
+   "type": "float",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "hidden": true
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#bfe6ff",
+   "hidden": true
+  },
+  {
+   "id": "tint",
+   "label": "Tint",
+   "type": "float",
+   "default": 0.15,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "hidden": true
+  },
+  {
+   "id": "light",
+   "label": "Light",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Rim",
+    "Soft"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "fill",
+   "label": "Fill",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "when": {
+    "light": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "style",
+   "hidden": true,
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "when": {
+    "style": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "radius",
+   "label": "Bevel radius",
+   "default": 50,
+   "type": "float",
+   "min": 0,
+   "max": 200,
+   "step": 0.01
+  },
+  {
+   "id": "elevation",
+   "label": "Elevation",
+   "default": 2.5,
+   "type": "float",
+   "min": 0,
+   "max": 5,
+   "step": 0.01
+  },
+  {
+   "id": "intensity",
+   "label": "Light intensity",
+   "default": 1,
+   "type": "float",
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "color_d",
+   "label": "Diffuse light",
+   "default": "#ffffff",
+   "type": "color"
+  },
+  {
+   "id": "color_s",
+   "label": "Specular light",
+   "default": "#ffffff",
+   "type": "color"
+  },
+  {
+   "id": "refract",
+   "label": "Refraction",
+   "default": 0.25,
+   "type": "float",
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "shine",
+   "label": "Shine",
+   "default": 0.8,
+   "type": "float",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "spec",
+   "label": "Specular exponent",
+   "default": 30,
+   "type": "float",
+   "min": 1,
+   "max": 50,
+   "step": 0.01
+  }
+ ],
+ "canonical": "com.alightcreative.effect.glass2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/glass2.html"
+}

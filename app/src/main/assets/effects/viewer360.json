@@ -1,0 +1,154 @@
+{
+ "id": "viewer360",
+ "name": "360º Viewer",
+ "aliases": [
+  "360° Viewer"
+ ],
+ "category": "distort",
+ "since": "3.0.0",
+ "description": "Shows a 360° panorama layer through a virtual camera that you can turn and zoom.",
+ "params": [
+  {
+   "id": "orient",
+   "label": "Orientation",
+   "type": "quaternion",
+   "default": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "min": -1,
+   "max": 1,
+   "step": 0.005
+  },
+  {
+   "id": "rotate",
+   "label": "Rotation",
+   "type": "xyz",
+   "default": [
+    0,
+    0,
+    0
+   ],
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "unit": "°"
+  },
+  {
+   "id": "dist",
+   "label": "Distance",
+   "type": "float",
+   "default": 1,
+   "min": 0.2,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "aspectRatio",
+   "label": "Aspect Ratio",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "16:9",
+    "4:3",
+    "1:1",
+    "4:5",
+    "9:16"
+   ]
+  },
+  {
+   "id": "scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1,
+   "min": 0.1,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "yaw",
+   "label": "Yaw",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "hidden": true
+  },
+  {
+   "id": "pitch",
+   "label": "Pitch",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "hidden": true
+  },
+  {
+   "id": "roll",
+   "label": "Roll",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "hidden": true
+  },
+  {
+   "id": "fov",
+   "label": "Field of View",
+   "type": "float",
+   "default": 90,
+   "min": 1,
+   "max": 179,
+   "step": 0.1,
+   "hidden": true
+  },
+  {
+   "id": "projection",
+   "label": "Output",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "View",
+    "Panorama"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "eyeDistance",
+   "label": "Distance",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "step": 0.01,
+   "when": {
+    "projection": [
+     0
+    ]
+   },
+   "hidden": true
+  },
+  {
+   "id": "frame",
+   "label": "Frame Aspect",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "step": 0.01,
+   "when": {
+    "projection": [
+     0
+    ]
+   },
+   "hidden": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.vrplayer",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/vr-player.html"
+}

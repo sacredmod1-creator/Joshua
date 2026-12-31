@@ -1,0 +1,147 @@
+{
+ "id": "ominodiffusion",
+ "name": "Omino Diffusion+",
+ "category": "procedural",
+ "since": "3.0.0",
+ "description": "Redraws the layer in a small palette and drags the rounding error along a direction, for a glitchy dithered look that comes alive in motion.",
+ "params": [
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0,
+   "min": 0,
+   "max": 3600,
+   "step": 0.5
+  },
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 1,
+   "min": 0.01,
+   "max": 1,
+   "step": 0.001
+  },
+  {
+   "id": "steps",
+   "label": "Steps",
+   "type": "float",
+   "default": 35,
+   "min": 1,
+   "max": 200,
+   "step": 1
+  },
+  {
+   "id": "weight",
+   "label": "Error Weight",
+   "type": "float",
+   "default": 0.75,
+   "min": 0,
+   "max": 10,
+   "step": 0.001
+  },
+  {
+   "id": "falloff",
+   "label": "Weight Falloff",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true
+  },
+  {
+   "id": "palette",
+   "label": "Palette",
+   "type": "choice",
+   "default": 2,
+   "options": [
+    "Black/White",
+    "RGB Posterize (2 Levels)",
+    "RGB Posterize (3 Levels)",
+    "RGB Posterize (4 Levels)",
+    "Gray (3 Levels)",
+    "Gray (4 Levels)",
+    "CGA Green/Red/Yellow",
+    "CGA Cyan/Magenta/White",
+    "CGA Blue/Cyan/Magenta/White",
+    "Saturate and Posterize",
+    "Custom 2-Color",
+    "Custom 3-Color",
+    "Custom 4-Color",
+    "Custom 5-Color",
+    "Custom 6-Color"
+   ]
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001
+  },
+  {
+   "id": "blend",
+   "label": "Blending Mode",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen"
+   ]
+  },
+  {
+   "id": "color1",
+   "label": "Color 1",
+   "type": "color",
+   "default": "#000000",
+   "section": "palette"
+  },
+  {
+   "id": "color2",
+   "label": "Color 2",
+   "type": "color",
+   "default": "#5555ff",
+   "legacyDefault": "#ffffff",
+   "section": "palette"
+  },
+  {
+   "id": "color3",
+   "label": "Color 3",
+   "type": "color",
+   "default": "#55ff55",
+   "legacyDefault": "#ff3c3c",
+   "section": "palette"
+  },
+  {
+   "id": "color4",
+   "label": "Color 4",
+   "type": "color",
+   "default": "#55ffff",
+   "legacyDefault": "#3cff6e",
+   "section": "palette"
+  },
+  {
+   "id": "color5",
+   "label": "Color 5",
+   "type": "color",
+   "default": "#ff5555",
+   "legacyDefault": "#3c78ff",
+   "section": "palette"
+  },
+  {
+   "id": "color6",
+   "label": "Color 6",
+   "type": "color",
+   "default": "#ff55ff",
+   "legacyDefault": "#ffd23c",
+   "section": "palette"
+  }
+ ],
+ "canonical": "com.alightcreative.effects.ominodiff",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/procedural/omino-diffusion.html"
+}

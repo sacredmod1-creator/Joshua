@@ -1,0 +1,154 @@
+{
+ "id": "turbulentdisplace",
+ "name": "Turbulent Displace",
+ "category": "distort",
+ "since": "3.0.0",
+ "description": "Pushes the layer around with smooth fractal noise, for fire, water, heat haze or rough natural edges.",
+ "params": [
+  {
+   "id": "parallax",
+   "label": "Parallax",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.25,
+   "min": 0,
+   "max": 2.5,
+   "step": 0.001
+  },
+  {
+   "id": "evolution",
+   "label": "Evolution",
+   "type": "float",
+   "default": 0,
+   "min": -50,
+   "max": 50,
+   "step": 0.01
+  },
+  {
+   "id": "direction",
+   "label": "Direction",
+   "type": "choice",
+   "default": 5,
+   "options": [
+    "Both",
+    "Horizontal",
+    "Vertical",
+    "Radial",
+    "Twist",
+    "Spiral"
+   ]
+  },
+  {
+   "id": "scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1,
+   "min": 0.01,
+   "max": 50,
+   "step": 0.01
+  },
+  {
+   "id": "stretch",
+   "label": "Stretch",
+   "type": "point",
+   "default": [
+    1,
+    1
+   ],
+   "min": 0.01,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 5,
+   "step": 0.01
+  },
+  {
+   "id": "singleAxis",
+   "label": "Constrain Sample Axis",
+   "type": "switch",
+   "default": true,
+   "when": {
+    "direction": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "screenSpace",
+   "label": "Screen Space",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "octaves",
+   "label": "Octaves",
+   "type": "float",
+   "default": 6,
+   "min": 1,
+   "max": 9,
+   "step": 1,
+   "slider": true
+  },
+  {
+   "id": "bias",
+   "label": "Bias",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.001
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "legacyDefault": 0,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  }
+ ],
+ "canonical": "com.alightcreative.effects.turbulentdisplace3",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/turbulentdisplace3.html"
+}

@@ -1,0 +1,142 @@
+{
+ "id": "lensflare",
+ "name": "Lens Flare",
+ "category": "procedural",
+ "description": "A bright light with a star, a halo and rings of reflections, laid over the picture.",
+ "params": [
+  {
+   "id": "center",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.75,
+    0.25
+   ],
+   "legacyDefault": [
+    0.3,
+    0.3
+   ],
+   "min": -1,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "radius",
+   "label": "Radius",
+   "type": "float",
+   "default": 1,
+   "legacyDefault": 0.25,
+   "min": -5,
+   "max": 5,
+   "step": 0.01
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 3,
+   "legacyDefault": 1,
+   "min": 0,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "shine",
+   "label": "Shine",
+   "type": "float",
+   "default": -0.8,
+   "min": -3,
+   "max": 3,
+   "step": 0.01,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#ff2d1ef6",
+   "legacyDefault": "#ffffe0b0"
+  },
+  {
+   "id": "points",
+   "label": "Points",
+   "type": "float",
+   "default": 6,
+   "min": 0,
+   "max": 32,
+   "step": 1,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "default": 2,
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen"
+   ],
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "legacyDefault": 0,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "importProfile",
+   "label": "Import Profile",
+   "type": "switch",
+   "default": false,
+   "when": {
+    "importProfile": [
+     2
+    ]
+   }
+  }
+ ],
+ "aliases": [
+  "Light Flare"
+ ],
+ "canonical": "com.alightcreative.effects.lensflare",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/procedural/lensflare.html"
+}

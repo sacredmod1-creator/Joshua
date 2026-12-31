@@ -1,0 +1,119 @@
+{
+ "id": "simplestarfield",
+ "name": "Simple Starfield",
+ "category": "procedural",
+ "since": "4.0.0",
+ "description": "Scatters small stars in layers of depth over the opaque parts of the layer. Position moves the field with parallax, Depth flies through it, Scale zooms it, Size and Feather shape each star and Amount sets how many there are.",
+ "params": [
+  {
+   "id": "position",
+   "label": "Position",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -100000,
+   "max": 100000,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "depth",
+   "label": "Depth",
+   "type": "float",
+   "default": 0,
+   "min": -100000,
+   "max": 100000,
+   "step": 1
+  },
+  {
+   "id": "scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1,
+   "min": 0.01,
+   "max": 50,
+   "step": 0.01
+  },
+  {
+   "id": "starSize",
+   "label": "Size",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 5,
+   "step": 0.001
+  },
+  {
+   "id": "feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 20,
+   "step": 0.1
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#ffffff"
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 25,
+   "min": 0,
+   "max": 100,
+   "step": 0.1,
+   "slider": true
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 5,
+   "step": 0.001
+  },
+  {
+   "id": "blend",
+   "label": "Blending Mode",
+   "type": "choice",
+   "default": 2,
+   "options": [
+    "Normal",
+    "Add",
+    "Screen",
+    "Multiply",
+    "Punch Out"
+   ]
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Classic",
+    "Blocky"
+   ],
+   "section": "advanced"
+  }
+ ],
+ "canonical": "com.alightcreative.effects.simplestars2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/procedural/simplestars2.html"
+}

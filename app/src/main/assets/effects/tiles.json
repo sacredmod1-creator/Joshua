@@ -1,0 +1,78 @@
+{
+ "id": "tiles",
+ "name": "Tiles",
+ "category": "distort",
+ "since": "3.0.0",
+ "description": "Repeats the layer to fill the screen. Raise Crop to make smaller tiles, with optional mirroring, row offset and rotation. Legacy Scale preserves older projects. Inside Tiles keeps every tile the size of the layer and zooms and turns the picture inside it.",
+ "params": [
+  {
+   "id": "zoom",
+   "label": "Crop",
+   "type": "float",
+   "default": 1,
+   "min": 0.005,
+   "max": 20,
+   "step": 0.005
+  },
+  {
+   "id": "offset",
+   "label": "Offset",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 0.001,
+   "drag": 0.005
+  },
+  {
+   "id": "mirror",
+   "label": "Mirror",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "vertical",
+   "label": "Offset Vertically",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -1800,
+   "max": 1800,
+   "step": 0.5
+  },
+  {
+   "id": "sizing",
+   "label": "Sizing",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Crop",
+    "Legacy Scale",
+    "Inside Tiles"
+   ]
+  },
+  {
+   "id": "sampleInset",
+   "label": "Sampling Inset",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "step": 0.01,
+   "pixels": true,
+   "when": {
+    "sizing": [
+     2
+    ]
+   },
+   "section": "advanced"
+  }
+ ],
+ "canonical": "com.alightcreative.effects.tile",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/tile.html"
+}

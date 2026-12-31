@@ -1,0 +1,175 @@
+{
+ "id": "lightning",
+ "name": "Lightning",
+ "category": "procedural",
+ "since": "3.0.0",
+ "description": "Draws a forked bolt of lightning between two points on the layer.",
+ "params": [
+  {
+   "id": "from",
+   "label": "Start",
+   "type": "point",
+   "default": [
+    0.5,
+    0.05
+   ],
+   "min": -1,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "to",
+   "label": "End",
+   "type": "point",
+   "default": [
+    0.5,
+    0.95
+   ],
+   "min": -1,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "type": "float",
+   "default": 4,
+   "min": 0.5,
+   "max": 50,
+   "step": 0.1
+  },
+  {
+   "id": "jag",
+   "label": "Detail",
+   "type": "float",
+   "default": 0.15,
+   "min": 0,
+   "max": 1,
+   "step": 0.001
+  },
+  {
+   "id": "evolution",
+   "label": "Evolution",
+   "type": "float",
+   "default": 0,
+   "min": -1000,
+   "max": 1000,
+   "step": 0.01
+  },
+  {
+   "id": "glow",
+   "label": "Glow",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 20,
+   "step": 0.01
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#80a0ff"
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 5,
+   "step": 0.01
+  },
+  {
+   "id": "color2",
+   "label": "Color 2",
+   "type": "color",
+   "default": "#FFFF0000"
+  },
+  {
+   "id": "color3",
+   "label": "Color 3",
+   "type": "color",
+   "default": "#FF00FF00"
+  },
+  {
+   "id": "limit",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.5,
+   "min": -2.0,
+   "max": 2.0,
+   "step": 0.01
+  },
+  {
+   "id": "intensity",
+   "label": "Intensity",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 20.0,
+   "step": 0.01
+  },
+  {
+   "id": "core",
+   "label": "Core",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 20.0,
+   "step": 0.001
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "count",
+   "label": "Count",
+   "type": "float",
+   "default": 6.0,
+   "min": 1.0,
+   "max": 9.0,
+   "step": 1.0,
+   "slider": true
+  },
+  {
+   "id": "octaves",
+   "label": "Octaves",
+   "type": "float",
+   "default": 3.0,
+   "min": 1.0,
+   "max": 5.0,
+   "step": 1.0,
+   "slider": true
+  },
+  {
+   "id": "smooth",
+   "label": "Smooth",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen",
+    "Overlay",
+    "Punch Out",
+    "Source Only"
+   ],
+   "default": 2
+  }
+ ],
+ "canonical": "com.alightcreative.effects.lightning",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/procedural/lightning.html"
+}

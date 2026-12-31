@@ -1,0 +1,18 @@
+{
+ "id": "strokecolor",
+ "name": "Stroke Color",
+ "category": "drawing",
+ "since": "5.3.2",
+ "description": "Recolor a shape outline or the pen strokes in a drawing.",
+ "params": [
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#ff2d1ef6"
+  }
+ ],
+ "canonical": "com.alightcreative.effects.drawing.strokecolor",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/drawing/stroke-color.html",
+ "affinity": "stroke!"
+}

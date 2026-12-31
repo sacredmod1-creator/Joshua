@@ -1,0 +1,175 @@
+{
+ "id": "ascii",
+ "name": "ASCII",
+ "category": "drawing",
+ "since": "5.0.0",
+ "description": "Turns the layer into text art made of letters and symbols: brighter parts get fuller characters. Size sets how wide each character is on the layer, so the characters move, turn and scale with it. Color keeps the picture's own colors or uses one color, and Edge Lines draws outlines with | - / and \\ characters.",
+ "params": [
+  {
+   "id": "cell",
+   "label": "Size",
+   "type": "float",
+   "default": 12,
+   "min": 4,
+   "max": 200,
+   "step": 0.5,
+   "pixels": true
+  },
+  {
+   "id": "charset",
+   "label": "Characters",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Detailed",
+    "Simple",
+    "Blocks",
+    "Binary",
+    "Custom"
+   ]
+  },
+  {
+   "id": "characters",
+   "label": "Custom",
+   "type": "text",
+   "default": " .:-=+*#%@",
+   "when": {
+    "charset": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "colorMode",
+   "label": "Color",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Original",
+    "Single Color"
+   ]
+  },
+  {
+   "id": "textColor",
+   "label": "Text Color",
+   "type": "color",
+   "default": "#ffffff",
+   "when": {
+    "colorMode": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "backgroundMode",
+   "label": "Background",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "None",
+    "Color"
+   ]
+  },
+  {
+   "id": "background",
+   "label": "Background Color",
+   "type": "color",
+   "default": "#000000",
+   "when": {
+    "backgroundMode": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 1.2,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "invert",
+   "label": "Invert",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "edges",
+   "label": "Edge Lines",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "presets": [
+  {
+   "name": "Terminal",
+   "params": {
+    "charset": 1,
+    "colorMode": 1,
+    "textColor": "#3dff7a",
+    "background": "#000000"
+   }
+  },
+  {
+   "name": "Binary Rain",
+   "params": {
+    "charset": 3,
+    "colorMode": 1,
+    "textColor": "#3dff7a",
+    "background": "#000000",
+    "cell": 10
+   }
+  },
+  {
+   "name": "Amber Monitor",
+   "params": {
+    "colorMode": 1,
+    "textColor": "#ffb000",
+    "background": "#140b00"
+   }
+  },
+  {
+   "name": "Newspaper",
+   "params": {
+    "charset": 1,
+    "colorMode": 1,
+    "textColor": "#161616",
+    "background": "#f3efe4",
+    "invert": true
+   }
+  },
+  {
+   "name": "Blocks",
+   "params": {
+    "charset": 2,
+    "cell": 10
+   }
+  },
+  {
+   "name": "Line Art",
+   "params": {
+    "charset": 1,
+    "colorMode": 1,
+    "textColor": "#ffffff",
+    "edges": 0.6
+   }
+  }
+ ]
+}

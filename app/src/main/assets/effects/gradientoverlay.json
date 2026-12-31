@@ -1,0 +1,83 @@
+{
+ "id": "gradientoverlay",
+ "name": "Gradient Overlay",
+ "category": "color",
+ "description": "Lays a two-color gradient over the layer with a choice of shapes and blend modes.",
+ "params": [
+  {
+   "id": "color1",
+   "label": "Color 1",
+   "type": "color",
+   "default": "#FFEE5533"
+  },
+  {
+   "id": "color2",
+   "label": "Color 2",
+   "type": "color",
+   "default": "#FFFFEE88"
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "unit": "angle"
+  },
+  {
+   "id": "offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.1,
+   "max": 10.0,
+   "step": 0.01
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 0.75,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "gradType",
+   "label": "Gradient type",
+   "type": "choice",
+   "options": [
+    "Linear",
+    "Radial",
+    "Sweep"
+   ],
+   "default": 0
+  },
+  {
+   "id": "blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen"
+   ],
+   "default": 0
+  }
+ ],
+ "canonical": "com.alightcreative.gradientoverlay2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/gradientoverlay2.html"
+}

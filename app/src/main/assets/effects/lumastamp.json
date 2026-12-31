@@ -1,0 +1,48 @@
+{
+ "id": "lumastamp",
+ "name": "Luma Stamper",
+ "category": "key",
+ "since": "4.3.0",
+ "description": "Turns the layer into a flat color whose opacity follows how bright each pixel is, like a stamp or stencil.",
+ "params": [
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566"
+  },
+  {
+   "id": "clipLow",
+   "label": "Clip Low",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "id": "clipHigh",
+   "label": "Clip High",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "id": "gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005
+  },
+  {
+   "id": "invert",
+   "label": "Invert",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "canonical": "com.alightcreative.effects.lumastamper",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/matte/lumastamper.html"
+}

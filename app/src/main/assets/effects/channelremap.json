@@ -1,0 +1,71 @@
+{
+ "id": "channelremap",
+ "name": "Channel Remap (RGB)",
+ "category": "other",
+ "since": "3.0.0",
+ "description": "Rebuilds each color channel from another channel of the layer, for false color or for moving luminance into alpha.",
+ "params": [
+  {
+   "id": "red",
+   "label": "R",
+   "type": "choice",
+   "options": [
+    "R",
+    "G",
+    "B",
+    "A",
+    "Y",
+    "0",
+    "1"
+   ],
+   "default": 0
+  },
+  {
+   "id": "green",
+   "label": "G",
+   "type": "choice",
+   "options": [
+    "R",
+    "G",
+    "B",
+    "A",
+    "Y",
+    "0",
+    "1"
+   ],
+   "default": 1
+  },
+  {
+   "id": "blue",
+   "label": "B",
+   "type": "choice",
+   "options": [
+    "R",
+    "G",
+    "B",
+    "A",
+    "Y",
+    "0",
+    "1"
+   ],
+   "default": 2
+  },
+  {
+   "id": "alpha",
+   "label": "A",
+   "type": "choice",
+   "options": [
+    "R",
+    "G",
+    "B",
+    "A",
+    "Y",
+    "0",
+    "1"
+   ],
+   "default": 3
+  }
+ ],
+ "canonical": "com.alightcreative.effects.channelmap",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/other/channelmap.html"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "difference",
+ "name": "Difference",
+ "category": "color",
+ "since": "5.3.0",
+ "description": "Shows how the layer differs from what is behind it, like the Difference blending mode but at this point in the effect list.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  }
+ ]
+}

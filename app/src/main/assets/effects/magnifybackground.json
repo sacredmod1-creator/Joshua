@@ -1,0 +1,36 @@
+{
+ "id": "magnifybackground",
+ "name": "Magnify Background",
+ "category": "other",
+ "since": "3.0.0",
+ "description": "Makes the layer a magnifying glass: its shape shows the layers behind it enlarged around its center.",
+ "params": [
+  {
+   "id": "scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01
+  },
+  {
+   "id": "scaleMask",
+   "label": "Magnify Layer",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "sample",
+   "label": "Sampling",
+   "type": "choice",
+   "options": [
+    "Nearest",
+    "Linear"
+   ],
+   "default": 1
+  }
+ ],
+ "canonical": "com.alightcreative.effects.magnifybg",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/other/magnify-background.html"
+}

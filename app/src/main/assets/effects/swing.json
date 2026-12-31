@@ -1,0 +1,60 @@
+{
+ "id": "swing",
+ "name": "Swing",
+ "category": "move",
+ "since": "3.0.0",
+ "description": "Turns the layer back and forth between two angles.",
+ "params": [
+  {
+   "id": "freq",
+   "label": "Frequency",
+   "type": "float",
+   "default": 2.0,
+   "min": 0.1,
+   "max": 16.0,
+   "step": 0.01,
+   "unit": "hz"
+  },
+  {
+   "id": "a1",
+   "label": "Angle 1",
+   "type": "angle",
+   "default": -30.0,
+   "min": -180.0,
+   "max": 180.0,
+   "step": 0.1,
+   "unit": "angle"
+  },
+  {
+   "id": "a2",
+   "label": "Angle 2",
+   "type": "angle",
+   "default": 30.0,
+   "min": -180.0,
+   "max": 180.0,
+   "step": 0.1,
+   "unit": "angle"
+  },
+  {
+   "id": "phase",
+   "label": "Phase",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.01
+  },
+  {
+   "id": "type",
+   "label": "Wave",
+   "type": "choice",
+   "options": [
+    "Sine",
+    "Triangle"
+   ],
+   "default": 0
+  }
+ ],
+ "canonical": "com.alightcreative.effects.swing2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/transform/swing2.html"
+}

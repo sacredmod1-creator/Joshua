@@ -1,0 +1,55 @@
+{
+ "id": "noise",
+ "name": "Noise",
+ "category": "procedural",
+ "since": "4.0.0",
+ "description": "Covers the layer with fine grain, one grain per pixel, that changes every frame. Monochrome makes the grain grey, Extremes makes every grain fully light or dark, and Freeze holds the pattern still.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.005
+  },
+  {
+   "id": "mono",
+   "label": "Monochrome",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "freeze",
+   "label": "Freeze",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "extremes",
+   "label": "Extremes",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "position",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "overshoot",
+   "label": "Overshoot",
+   "type": "float",
+   "default": 2.0,
+   "min": 0.5,
+   "max": 2.0
+  }
+ ],
+ "canonical": "com.alightcreative.effects.noise3",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/procedural/noise3.html"
+}

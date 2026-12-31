@@ -1,0 +1,28 @@
+{
+ "id": "dissolve",
+ "name": "Dissolve",
+ "category": "opacity",
+ "description": "Removes random pixels or blocks from the layer. Animate Strength for a dissolve transition; Seed chooses the pattern and Size sets the size of each speck.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.75,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.005
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 5.0,
+   "step": 0.01
+  }
+ ],
+ "canonical": "com.alightcreative.effects.dissolve",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/opacity/dissolve.html"
+}

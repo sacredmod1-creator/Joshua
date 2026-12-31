@@ -1,0 +1,98 @@
+{
+ "id": "radialshadow",
+ "name": "Radial Shadow",
+ "category": "color",
+ "since": "3.0.0",
+ "description": "Casts long shadows from the opaque parts of the layer, spreading out away from a light point.",
+ "params": [
+  {
+   "id": "light",
+   "label": "Light",
+   "type": "point",
+   "default": [
+    0.0,
+    -100.0
+   ]
+  },
+  {
+   "id": "size",
+   "label": "Size",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FF000000"
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "solidity",
+   "label": "Solidity",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "fill",
+   "label": "Fill",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "fade",
+   "label": "Fade",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "fadeType",
+   "label": "Fade Type",
+   "type": "choice",
+   "options": [
+    "Exact",
+    "Solid"
+   ],
+   "default": 0
+  },
+  {
+   "id": "quality",
+   "label": "Quality",
+   "type": "float",
+   "default": 150.0,
+   "min": 10.0,
+   "max": 800.0,
+   "step": 1.0
+  }
+ ],
+ "canonical": "com.alightcreative.effects.radialshadow2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/radialshadow2.html"
+}

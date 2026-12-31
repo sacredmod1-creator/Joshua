@@ -1,0 +1,217 @@
+{
+ "id": "pixeltiles",
+ "name": "Pixel Tiles",
+ "category": "drawing",
+ "since": "4.3.0",
+ "description": "Rebuilds the layer from a grid of small pixel-pattern tiles. Each tile picks how much of its pattern to draw from the brightness under it, like a mix of ASCII art and mosaic. Chaos breaks the grid up with random tiles.",
+ "params": [
+  {
+   "id": "pattern",
+   "label": "Pattern",
+   "type": "choice",
+   "options": [
+    "High Detail",
+    "Numbers & Letters",
+    "Horizontal Lines",
+    "Dots",
+    "Vertical Lines",
+    "Grunge",
+    "Rings",
+    "Solid",
+    "Diagonal Left",
+    "Diagonal Right"
+   ],
+   "default": 3
+  },
+  {
+   "id": "tone",
+   "label": "Tone From",
+   "type": "choice",
+   "options": [
+    "Luminance",
+    "Average",
+    "Red",
+    "Green",
+    "Blue"
+   ],
+   "default": 0
+  },
+  {
+   "id": "tile",
+   "label": "Tile Size",
+   "type": "float",
+   "default": 16,
+   "min": 2,
+   "max": 256,
+   "step": 1,
+   "slow": 5
+  },
+  {
+   "id": "detail",
+   "label": "Detail",
+   "type": "float",
+   "default": 8,
+   "min": 2,
+   "max": 16,
+   "step": 1
+  },
+  {
+   "id": "levels",
+   "label": "Shades",
+   "type": "float",
+   "default": 8,
+   "min": 2,
+   "max": 16,
+   "step": 1
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.001,
+   "percent": true
+  },
+  {
+   "id": "contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 4,
+   "step": 0.001,
+   "percent": true
+  },
+  {
+   "id": "foreground",
+   "label": "Foreground",
+   "type": "color",
+   "default": "#ffffff"
+  },
+  {
+   "id": "background",
+   "label": "Background",
+   "type": "color",
+   "default": "#000000"
+  },
+  {
+   "id": "original",
+   "label": "Use Original Color",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "transparent",
+   "label": "Transparent Background",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "offset",
+   "label": "Pattern Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true
+  },
+  {
+   "id": "chaos",
+   "label": "Chaos",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "chaosAmount",
+   "label": "Chaos Amount",
+   "type": "float",
+   "default": 0.25,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "when": {
+    "chaos": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "seed",
+   "label": "Random Seed",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 9999,
+   "step": 1,
+   "when": {
+    "chaos": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "chaosSpeed",
+   "label": "Chaos Speed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 30,
+   "step": 0.1,
+   "when": {
+    "chaos": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "randomPattern",
+   "label": "Random Patterns",
+   "type": "switch",
+   "default": true,
+   "when": {
+    "chaos": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "flip",
+   "label": "Flip Pixels",
+   "type": "switch",
+   "default": true,
+   "when": {
+    "chaos": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "scramble",
+   "label": "Scramble Tiles",
+   "type": "switch",
+   "default": false,
+   "when": {
+    "chaos": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "alpha",
+   "label": "Mix",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true
+  }
+ ]
+}

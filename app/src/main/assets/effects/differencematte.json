@@ -1,0 +1,27 @@
+{
+ "id": "differencematte",
+ "name": "Difference Matte",
+ "category": "key",
+ "since": "5.3.0",
+ "description": "Hides the parts of the layer that look like the layers behind it, so only what differs stays. Threshold sets how different a spot must be to stay and Feather softens the edge.",
+ "params": [
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001
+  },
+  {
+   "id": "feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.05,
+   "min": 0,
+   "max": 1,
+   "step": 0.001
+  }
+ ]
+}

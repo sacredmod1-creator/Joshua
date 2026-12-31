@@ -1,0 +1,230 @@
+{
+ "id": "glowscan",
+ "name": "Glow Scan",
+ "category": "drawing",
+ "since": "3.0.0",
+ "description": "Draws a glowing outline where the picture's brightness crosses the Threshold, like a contour scan.",
+ "params": [
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "radius",
+   "label": "Radius",
+   "type": "float",
+   "default": 0.1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 2,
+   "min": 0,
+   "max": 10,
+   "step": 0.01,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "smoothing",
+   "label": "Smoothing",
+   "type": "float",
+   "default": 0.05,
+   "min": 0,
+   "max": 2,
+   "step": 0.001,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "tint",
+   "label": "Color",
+   "type": "color",
+   "default": "#ff0088ff",
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "blend",
+   "label": "Blend",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "fill",
+   "label": "Fill",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "blur",
+   "label": "Blur",
+   "type": "float",
+   "default": 20,
+   "min": 0,
+   "max": 300,
+   "step": 0.1,
+   "pixels": true,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "position",
+   "label": "Position",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "type": "float",
+   "default": 0.2,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "softness",
+   "label": "Softness",
+   "type": "float",
+   "default": 0.1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "intensity",
+   "label": "Intensity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 5,
+   "step": 0.001,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "color",
+   "label": "Glow Color",
+   "type": "color",
+   "default": "#7fd4ff",
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "show",
+   "label": "Show Band Only",
+   "type": "switch",
+   "default": false,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "legacyDefault": 0
+  }
+ ],
+ "canonical": "com.alightcreative.effects.glowscan",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/drawing/glowscan.html"
+}

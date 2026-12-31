@@ -1,0 +1,85 @@
+{
+ "id": "softglow",
+ "name": "Soft Glow",
+ "category": "color",
+ "description": "Screens a soft, blurred copy of the picture over it for a dreamy glow, mostly from the highlights.",
+ "params": [
+  {
+   "id": "strength",
+   "label": "Diffusion",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.01
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 2.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.2,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "highlights",
+   "label": "Highlights",
+   "type": "float",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566"
+  },
+  {
+   "id": "blend",
+   "label": "Blend",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "outsideAlpha",
+   "label": "Outer Glow",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.softglow",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/softglow.html"
+}

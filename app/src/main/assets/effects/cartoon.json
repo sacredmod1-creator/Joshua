@@ -1,0 +1,25 @@
+{
+ "id": "cartoon",
+ "name": "Cartoon",
+ "category": "drawing",
+ "since": "5.3.0",
+ "description": "Flattens the colors into a few bands and draws outlines where the picture changes sharply. Strength sets how many edges get an outline.",
+ "params": [
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 20.0,
+   "min": 1.0,
+   "max": 100.0
+  },
+  {
+   "id": "outline_color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF0000"
+  }
+ ],
+ "canonical": "com.alightcreative.effects.cartoon",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/cartoon.html"
+}

@@ -1,0 +1,92 @@
+{
+ "id": "textrandomizer",
+ "name": "Text Randomizer",
+ "category": "text",
+ "since": "3.0.0",
+ "description": "Replace a seeded subset of characters within a range. Animate Evolution to refresh them.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "evo",
+   "label": "Evolution",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 25.0,
+   "step": 0.01
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 25.0,
+   "step": 0.01
+  },
+  {
+   "id": "start",
+   "label": "Start",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "end",
+   "label": "End",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "charset",
+   "label": "Character Set",
+   "type": "choice",
+   "options": [
+    "Uppercase Letters",
+    "Lowercase Letters",
+    "Mixed Case Letters",
+    "Digits",
+    "Digits & Letters",
+    "Layer Text",
+    "Asterisk",
+    "Bullet",
+    "Underbar",
+    "Blank",
+    "Diamond",
+    "Dash",
+    "Symbols",
+    "Digits, Letters & Symbols",
+    "Extended"
+   ],
+   "default": 0
+  },
+  {
+   "id": "preserveSpace",
+   "label": "Preserve Space",
+   "type": "switch",
+   "default": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.textrand",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/text/textrand.html",
+ "affinity": "text!"
+}

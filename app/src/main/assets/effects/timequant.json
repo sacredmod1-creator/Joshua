@@ -1,0 +1,25 @@
+{
+ "id": "timequant",
+ "name": "Time Quantization",
+ "aliases": [
+  "Frame Rate"
+ ],
+ "category": "other",
+ "since": "3.0.0",
+ "description": "Makes this layer move at a lower frame rate, like choppy or stop-motion footage.",
+ "params": [
+  {
+   "id": "stepsPerSecond",
+   "label": "Steps/sec",
+   "type": "float",
+   "default": 5,
+   "min": 1,
+   "max": 120,
+   "step": 1,
+   "legacyDefault": 8
+  }
+ ],
+ "canonical": "com.alightcreative.effects.timequant",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/other/timequant.html",
+ "affinity": "animation!"
+}

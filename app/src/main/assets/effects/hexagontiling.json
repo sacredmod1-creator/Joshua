@@ -1,0 +1,109 @@
+{
+ "id": "hexagontiling",
+ "name": "Hexagon Tiling",
+ "category": "distort",
+ "since": "3.0.0",
+ "description": "Repeats the middle of the layer in hexagonal tiles that fill the screen.",
+ "params": [
+  {
+   "id": "position",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 0.01,
+   "pixels": true
+  },
+  {
+   "id": "size",
+   "label": "Size",
+   "type": "float",
+   "default": 30.0,
+   "min": 0.5,
+   "max": 200.0,
+   "step": 0.1
+  },
+  {
+   "id": "stretch",
+   "label": "Stretch",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 10.0,
+   "step": 0.01
+  },
+  {
+   "id": "lineWidth",
+   "label": "Line Width",
+   "type": "float",
+   "default": 0.05,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.005
+  },
+  {
+   "id": "feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.05,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 3600.0,
+   "step": 0.5
+  },
+  {
+   "id": "maskToLayer",
+   "label": "Mask To Layer",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "texCrop",
+   "label": "Crop",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.005,
+   "max": 4.0,
+   "step": 0.001
+  },
+  {
+   "id": "texTwirl",
+   "label": "Twirl",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.1
+  },
+  {
+   "id": "edgeMode",
+   "label": "Edges",
+   "type": "choice",
+   "options": [
+    "Clear",
+    "Tile"
+   ],
+   "default": 1
+  },
+  {
+   "id": "screenSpace",
+   "label": "Screen Space",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "canonical": "com.alightcreative.effects.hextile",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/hextile.html"
+}

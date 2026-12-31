@@ -1,0 +1,73 @@
+{
+ "id": "bend",
+ "name": "Bend",
+ "category": "distort",
+ "since": "3.0.0",
+ "description": "Bends the layer along a circular arc; the Origin side stays put and the far side turns to the angle you set, a positive angle to the left. Best on long, thin layers.",
+ "params": [
+  {
+   "id": "origin",
+   "label": "Origin",
+   "type": "choice",
+   "default": 3,
+   "options": [
+    "Left",
+    "Right",
+    "Top",
+    "Bottom"
+   ]
+  },
+  {
+   "id": "amount",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 0.1
+  },
+  {
+   "id": "start",
+   "label": "Start",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true
+  },
+  {
+   "id": "before",
+   "label": "Before Start",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Freeze",
+    "Bend to Same Side",
+    "Bend to Opposite Side"
+   ]
+  },
+  {
+   "id": "tuneHead",
+   "label": "Tune Head",
+   "type": "float",
+   "default": 0.75,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true
+  },
+  {
+   "id": "tuneTail",
+   "label": "Tune Tail",
+   "type": "float",
+   "default": 0.25,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.bendwarp",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/bend.html"
+}

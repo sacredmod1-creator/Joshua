@@ -1,0 +1,56 @@
+{
+ "id": "facetrack",
+ "name": "Face Tracking",
+ "aliases": [
+  "Face Motion"
+ ],
+ "category": "move",
+ "since": "5.3.2",
+ "description": "Choose a textured patch on the face in the first source frame with Target X and Y. Follows the selected patch through the video and holds it at Position. Analysis runs again when the clip is reopened. Changing Target restarts tracking.",
+ "params": [
+  {
+   "id": "zoom",
+   "label": "Zoom",
+   "type": "float",
+   "default": 1,
+   "min": 0.1,
+   "max": 10,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "position",
+   "label": "Position",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ],
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "smoothing",
+   "label": "Smoothing",
+   "type": "float",
+   "default": 0.3,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "target",
+   "label": "First frame target",
+   "type": "point",
+   "default": [
+    0.5,
+    0.5
+   ],
+   "min": 0,
+   "max": 1,
+   "step": 0.005
+  }
+ ]
+}

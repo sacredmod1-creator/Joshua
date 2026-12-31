@@ -1,0 +1,2445 @@
+{
+ "id": "grunge",
+ "name": "Grunge",
+ "category": "procedural",
+ "since": "4.3.0",
+ "description": "Distresses the layer with grain, dirt blotches, burnt edges and a dusty color tint.",
+ "params": [
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "blotches",
+   "label": "Dirt",
+   "type": "float",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "scale",
+   "label": "Dirt size",
+   "type": "float",
+   "default": 60,
+   "min": 4,
+   "max": 1000,
+   "step": 1
+  },
+  {
+   "id": "burn",
+   "label": "Burnt edges",
+   "type": "float",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "color",
+   "label": "Tint color",
+   "type": "color",
+   "default": "#ffa8683a"
+  },
+  {
+   "id": "tint",
+   "label": "Tint",
+   "type": "float",
+   "default": 0.15,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "id": "t1active",
+   "label": "Texture 1",
+   "type": "switch",
+   "default": true,
+   "section": "t1",
+   "header": true
+  },
+  {
+   "id": "t1region",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    "Edge",
+    "Center",
+    "Fill",
+    "Glow"
+   ],
+   "default": 0,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1.0,
+   "min": 1.0,
+   "max": 16.0,
+   "step": 1.0,
+   "slider": true,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566",
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1burn",
+   "label": "Dodge/Burn",
+   "type": "float",
+   "default": 0.5,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1spread",
+   "label": "Spread",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1choke",
+   "label": "Choke",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1invert",
+   "label": "Invert Grain",
+   "type": "switch",
+   "default": false,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1light",
+   "label": "Directional Shading",
+   "type": "switch",
+   "default": false,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1lightAngle",
+   "label": "Shading Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t1blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen",
+    "Punch Out",
+    "Copy Original"
+   ],
+   "default": 1,
+   "section": "t1",
+   "when": {
+    "t1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2active",
+   "label": "Texture 2",
+   "type": "switch",
+   "default": true,
+   "section": "t2",
+   "header": true
+  },
+  {
+   "id": "t2region",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    "Edge",
+    "Center",
+    "Fill",
+    "Glow"
+   ],
+   "default": 1,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 3.0,
+   "min": 1.0,
+   "max": 16.0,
+   "step": 1.0,
+   "slider": true,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF6633",
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2burn",
+   "label": "Dodge/Burn",
+   "type": "float",
+   "default": -0.5,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2spread",
+   "label": "Spread",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2choke",
+   "label": "Choke",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2invert",
+   "label": "Invert Grain",
+   "type": "switch",
+   "default": false,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2light",
+   "label": "Directional Shading",
+   "type": "switch",
+   "default": false,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2lightAngle",
+   "label": "Shading Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t2blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen",
+    "Punch Out",
+    "Copy Original"
+   ],
+   "default": 2,
+   "section": "t2",
+   "when": {
+    "t2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3active",
+   "label": "Texture 3",
+   "type": "switch",
+   "default": false,
+   "section": "t3",
+   "header": true
+  },
+  {
+   "id": "t3region",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    "Edge",
+    "Center",
+    "Fill",
+    "Glow"
+   ],
+   "default": 2,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1.0,
+   "min": 1.0,
+   "max": 16.0,
+   "step": 1.0,
+   "slider": true,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566",
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3burn",
+   "label": "Dodge/Burn",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3spread",
+   "label": "Spread",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3choke",
+   "label": "Choke",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3invert",
+   "label": "Invert Grain",
+   "type": "switch",
+   "default": false,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3light",
+   "label": "Directional Shading",
+   "type": "switch",
+   "default": false,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3lightAngle",
+   "label": "Shading Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t3blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen",
+    "Punch Out",
+    "Copy Original"
+   ],
+   "default": 1,
+   "section": "t3",
+   "when": {
+    "t3active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4active",
+   "label": "Texture 4",
+   "type": "switch",
+   "default": false,
+   "section": "t4",
+   "header": true
+  },
+  {
+   "id": "t4region",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    "Edge",
+    "Center",
+    "Fill",
+    "Glow"
+   ],
+   "default": 2,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1.0,
+   "min": 1.0,
+   "max": 16.0,
+   "step": 1.0,
+   "slider": true,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566",
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4burn",
+   "label": "Dodge/Burn",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4spread",
+   "label": "Spread",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4choke",
+   "label": "Choke",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4invert",
+   "label": "Invert Grain",
+   "type": "switch",
+   "default": false,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4light",
+   "label": "Directional Shading",
+   "type": "switch",
+   "default": false,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4lightAngle",
+   "label": "Shading Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t4blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen",
+    "Punch Out",
+    "Copy Original"
+   ],
+   "default": 1,
+   "section": "t4",
+   "when": {
+    "t4active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5active",
+   "label": "Texture 5",
+   "type": "switch",
+   "default": false,
+   "section": "t5",
+   "header": true
+  },
+  {
+   "id": "t5region",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    "Edge",
+    "Center",
+    "Fill",
+    "Glow"
+   ],
+   "default": 2,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1.0,
+   "min": 1.0,
+   "max": 16.0,
+   "step": 1.0,
+   "slider": true,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566",
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5burn",
+   "label": "Dodge/Burn",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5spread",
+   "label": "Spread",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5choke",
+   "label": "Choke",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5invert",
+   "label": "Invert Grain",
+   "type": "switch",
+   "default": false,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5light",
+   "label": "Directional Shading",
+   "type": "switch",
+   "default": false,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5lightAngle",
+   "label": "Shading Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t5blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen",
+    "Punch Out",
+    "Copy Original"
+   ],
+   "default": 1,
+   "section": "t5",
+   "when": {
+    "t5active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6active",
+   "label": "Texture 6",
+   "type": "switch",
+   "default": false,
+   "section": "t6",
+   "header": true
+  },
+  {
+   "id": "t6region",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    "Edge",
+    "Center",
+    "Fill",
+    "Glow"
+   ],
+   "default": 2,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1.0,
+   "min": 1.0,
+   "max": 16.0,
+   "step": 1.0,
+   "slider": true,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566",
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6burn",
+   "label": "Dodge/Burn",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6spread",
+   "label": "Spread",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6choke",
+   "label": "Choke",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6invert",
+   "label": "Invert Grain",
+   "type": "switch",
+   "default": false,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6light",
+   "label": "Directional Shading",
+   "type": "switch",
+   "default": false,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6lightAngle",
+   "label": "Shading Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t6blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen",
+    "Punch Out",
+    "Copy Original"
+   ],
+   "default": 1,
+   "section": "t6",
+   "when": {
+    "t6active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7active",
+   "label": "Texture 7",
+   "type": "switch",
+   "default": false,
+   "section": "t7",
+   "header": true
+  },
+  {
+   "id": "t7region",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    "Edge",
+    "Center",
+    "Fill",
+    "Glow"
+   ],
+   "default": 2,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1.0,
+   "min": 1.0,
+   "max": 16.0,
+   "step": 1.0,
+   "slider": true,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566",
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7burn",
+   "label": "Dodge/Burn",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7spread",
+   "label": "Spread",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7choke",
+   "label": "Choke",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7invert",
+   "label": "Invert Grain",
+   "type": "switch",
+   "default": false,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7light",
+   "label": "Directional Shading",
+   "type": "switch",
+   "default": false,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7lightAngle",
+   "label": "Shading Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t7blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen",
+    "Punch Out",
+    "Copy Original"
+   ],
+   "default": 1,
+   "section": "t7",
+   "when": {
+    "t7active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8active",
+   "label": "Texture 8",
+   "type": "switch",
+   "default": false,
+   "section": "t8",
+   "header": true
+  },
+  {
+   "id": "t8region",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    "Edge",
+    "Center",
+    "Fill",
+    "Glow"
+   ],
+   "default": 2,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1.0,
+   "min": 1.0,
+   "max": 16.0,
+   "step": 1.0,
+   "slider": true,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566",
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8burn",
+   "label": "Dodge/Burn",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8spread",
+   "label": "Spread",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8choke",
+   "label": "Choke",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8invert",
+   "label": "Invert Grain",
+   "type": "switch",
+   "default": false,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8light",
+   "label": "Directional Shading",
+   "type": "switch",
+   "default": false,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8lightAngle",
+   "label": "Shading Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "t8blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen",
+    "Punch Out",
+    "Copy Original"
+   ],
+   "default": 1,
+   "section": "t8",
+   "when": {
+    "t8active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d1active",
+   "label": "Displacement 1",
+   "type": "switch",
+   "default": false,
+   "section": "d1",
+   "header": true
+  },
+  {
+   "id": "d1region",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    "Edge",
+    "Center",
+    "Fill"
+   ],
+   "default": 1,
+   "section": "d1",
+   "when": {
+    "d1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d1offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "d1",
+   "when": {
+    "d1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d1fromctr",
+   "label": "From Center",
+   "type": "switch",
+   "default": true,
+   "section": "d1",
+   "when": {
+    "d1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d1grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1.0,
+   "min": 1.0,
+   "max": 16.0,
+   "step": 1.0,
+   "slider": true,
+   "section": "d1",
+   "when": {
+    "d1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d1scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01,
+   "section": "d1",
+   "when": {
+    "d1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d1angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "d1",
+   "when": {
+    "d1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d1toffset",
+   "label": "Texture Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "d1",
+   "when": {
+    "d1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d1gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005,
+   "section": "d1",
+   "when": {
+    "d1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d1contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "d1",
+   "when": {
+    "d1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d2active",
+   "label": "Displacement 2",
+   "type": "switch",
+   "default": false,
+   "section": "d2",
+   "header": true
+  },
+  {
+   "id": "d2region",
+   "label": "Region",
+   "type": "choice",
+   "options": [
+    "Edge",
+    "Center",
+    "Fill"
+   ],
+   "default": 1,
+   "section": "d2",
+   "when": {
+    "d2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d2offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "d2",
+   "when": {
+    "d2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d2fromctr",
+   "label": "From Center",
+   "type": "switch",
+   "default": true,
+   "section": "d2",
+   "when": {
+    "d2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d2grain",
+   "label": "Grain",
+   "type": "float",
+   "default": 1.0,
+   "min": 1.0,
+   "max": 16.0,
+   "step": 1.0,
+   "slider": true,
+   "section": "d2",
+   "when": {
+    "d2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d2scale",
+   "label": "Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01,
+   "section": "d2",
+   "when": {
+    "d2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d2angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": -3600.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "section": "d2",
+   "when": {
+    "d2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d2toffset",
+   "label": "Texture Offset",
+   "type": "point",
+   "default": [
+    0,
+    0
+   ],
+   "min": -5000,
+   "max": 5000,
+   "step": 1,
+   "pixels": true,
+   "section": "d2",
+   "when": {
+    "d2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d2gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005,
+   "section": "d2",
+   "when": {
+    "d2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "d2contrast",
+   "label": "Contrast",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "section": "d2",
+   "when": {
+    "d2active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "c1active",
+   "label": "Solid Color Overlay",
+   "type": "switch",
+   "default": false,
+   "section": "c1",
+   "header": true
+  },
+  {
+   "id": "fillColor",
+   "label": "Color",
+   "type": "color",
+   "default": "#FF777777",
+   "section": "c1",
+   "when": {
+    "c1active": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "fillColorBlend",
+   "label": "Amount",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true,
+   "slider": true,
+   "section": "c1",
+   "when": {
+    "c1active": [
+     1
+    ]
+   }
+  }
+ ],
+ "canonical": "com.alightcreative.effects.grunge",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/procedural/grunge.html"
+}

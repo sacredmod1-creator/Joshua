@@ -1,0 +1,54 @@
+{
+ "id": "pulsesize",
+ "name": "Pulse Size",
+ "category": "move",
+ "since": "3.0.0",
+ "description": "Grows and shrinks the layer over and over, on a sine or triangle wave.",
+ "params": [
+  {
+   "id": "freq",
+   "label": "Frequency",
+   "type": "float",
+   "default": 2.0,
+   "min": 0.0,
+   "max": 16.0,
+   "unit": "hz"
+  },
+  {
+   "id": "minsize",
+   "label": "Shrink",
+   "type": "float",
+   "default": 0.9,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "id": "maxsize",
+   "label": "Grow",
+   "type": "float",
+   "default": 1.1,
+   "min": 1.0,
+   "max": 2.0
+  },
+  {
+   "id": "phase",
+   "label": "Starting Phase",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 2.0
+  },
+  {
+   "id": "type",
+   "label": "Wave",
+   "type": "choice",
+   "options": [
+    "Sine",
+    "Triangle"
+   ],
+   "default": 0
+  }
+ ],
+ "canonical": "com.alightcreative.effects.pulsate2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/transform/pulsate2.html"
+}

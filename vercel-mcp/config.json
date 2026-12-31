@@ -1,0 +1,38 @@
+{
+  "server": {
+    "name": "EmoMotion MCP Server",
+    "service": "emomotion-mcp-server",
+    "domain": "emomotion.vercel.app",
+    "version": "1.0.0",
+    "endpoints": {
+      "mcp": "/api/mcp",
+      "tunnel": "/api/tunnel",
+      "update": "/api/update",
+      "health": "/api/health"
+    }
+  },
+  "app": {
+    "name": "EmoMotion",
+    "facebookUrl": "https://www.facebook.com/share/1CdhZpRXpw/",
+    "latestVersionCode": 20,
+    "latestVersionName": "1.1.6",
+    "minSupportedVersionCode": 1,
+    "forceUpdate": false,
+    "downloadUrl": "https://emomotion.vercel.app/",
+    "releaseDate": "2026-12-30",
+    "releaseNotes": [
+      "Rebranded to EmoMotion with obsidian velvet & coral-rose theme",
+      "Added Vercel MCP server tunnel (emomotion.vercel.app)",
+      "Added embedded on-device Local MCP server",
+      "Streamlined social links to Facebook only",
+      "Added in-app update checking via emomotion.vercel.app"
+    ]
+  },
+  "tunnel": {
+    "defaultSessionId": "default",
+    "maxQueueSize": 60,
+    "maxResultsSize": 40,
+    "maxProjectBytes": 524288,
+    "sessionTtlSeconds": 86400
+  }
+}

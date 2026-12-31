@@ -1,0 +1,19 @@
+{
+ "id": "fontweight",
+ "name": "Font Weight",
+ "category": "text",
+ "since": "5.0.0",
+ "description": "Animate the weight axis of Lora Variable or an imported variable font. Each font sets its own minimum and maximum weight. Fixed-weight fonts keep their original appearance.",
+ "params": [
+  {
+   "id": "weight",
+   "label": "Weight",
+   "type": "float",
+   "default": 400,
+   "min": 1,
+   "max": 1000,
+   "step": 1
+  }
+ ],
+ "affinity": "text!"
+}

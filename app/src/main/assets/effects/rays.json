@@ -1,0 +1,78 @@
+{
+ "id": "rays",
+ "name": "Rays",
+ "category": "color",
+ "since": "3.0.0",
+ "description": "Shines rays of light out from the bright parts of the layer, away from a center point.",
+ "params": [
+  {
+   "id": "centerPoint",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "strength",
+   "label": "Length",
+   "type": "float",
+   "default": 0.15,
+   "min": 0.0,
+   "max": 4.0,
+   "step": 0.01
+  },
+  {
+   "id": "intensity",
+   "label": "Intensity",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 5.0,
+   "step": 0.01
+  },
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.6,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "thresholdColor",
+   "label": "Threshold Add",
+   "type": "color",
+   "default": "#FF000000"
+  },
+  {
+   "id": "fillColor",
+   "label": "Color",
+   "type": "color",
+   "default": "#FF2D1EF6"
+  },
+  {
+   "id": "blend",
+   "label": "Blend",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "quality",
+   "label": "Quality",
+   "type": "float",
+   "default": 150.0,
+   "min": 10.0,
+   "max": 800.0,
+   "step": 1.0
+  }
+ ],
+ "canonical": "com.alightcreative.effects.rays",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/rays.html"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "solid",
+ "name": "Solid Color",
+ "category": "color",
+ "description": "Lays one color over the layer, keeping its shape, with a choice of blend modes.",
+ "params": [
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FF2D1EF6"
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen"
+   ],
+   "default": 0
+  }
+ ],
+ "canonical": "com.alightcreative.solidcolor",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/solidcolor.html"
+}

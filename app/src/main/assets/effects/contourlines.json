@@ -1,0 +1,98 @@
+{
+ "id": "contourlines",
+ "name": "Contour Lines",
+ "category": "drawing",
+ "since": "3.0.0",
+ "description": "Draws outline rings around the opaque parts of the layer, for stacked sticker or neon outlines.",
+ "params": [
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#ffffff"
+  },
+  {
+   "id": "blur",
+   "label": "Outset",
+   "type": "float",
+   "default": 20,
+   "min": 1,
+   "max": 300,
+   "step": 0.1
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "type": "float",
+   "default": 3,
+   "min": 0,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true
+  },
+  {
+   "id": "fill",
+   "label": "Fill",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "percent": true
+  },
+  {
+   "id": "count",
+   "label": "Count",
+   "type": "float",
+   "default": 1,
+   "min": 1,
+   "max": 10,
+   "step": 1
+  },
+  {
+   "id": "phase",
+   "label": "Phase",
+   "type": "float",
+   "default": 0,
+   "min": -999,
+   "max": 999,
+   "step": 0.001
+  },
+  {
+   "id": "spread",
+   "label": "Spread",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Blur",
+    "Distance"
+   ]
+  },
+  {
+   "id": "offset",
+   "label": "Offset",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 2000,
+   "step": 0.1
+  },
+  {
+   "id": "fade",
+   "label": "Fade",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "canonical": "com.alightcreative.contour",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/drawing/contour.html"
+}

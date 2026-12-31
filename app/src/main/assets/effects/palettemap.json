@@ -1,0 +1,146 @@
+{
+ "id": "palettemap",
+ "name": "Palette Map",
+ "category": "color",
+ "since": "3.0.0",
+ "description": "Select the nearest RGB match in a retro palette or up to eight custom colors. Include Shades adds darker variations.",
+ "params": [
+  {
+   "id": "palette",
+   "label": "Palette",
+   "type": "choice",
+   "options": [
+    "CGA Green/Red/Yellow",
+    "CGA Cyan/Magenta/White",
+    "EGA Classic",
+    "EGA Vibrant",
+    "3-bit RGB",
+    "2-bit Grey",
+    "Custom 3-Color",
+    "Custom 4-Color",
+    "Custom 6-Color",
+    "Custom 8-Color",
+    "CGA Blue/Cyan/Magenta/White"
+   ],
+   "default": 1
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "color1",
+   "label": "Color 1",
+   "type": "color",
+   "default": "#FF000000",
+   "when": {
+    "palette": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "color2",
+   "label": "Color 2",
+   "type": "color",
+   "default": "#FF5555FF",
+   "when": {
+    "palette": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "color3",
+   "label": "Color 3",
+   "type": "color",
+   "default": "#FF55FF55",
+   "when": {
+    "palette": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "color4",
+   "label": "Color 4",
+   "type": "color",
+   "default": "#FF55FFFF",
+   "when": {
+    "palette": [
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "color5",
+   "label": "Color 5",
+   "type": "color",
+   "default": "#FFFF5555",
+   "when": {
+    "palette": [
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "color6",
+   "label": "Color 6",
+   "type": "color",
+   "default": "#FFFF55FF",
+   "when": {
+    "palette": [
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "color7",
+   "label": "Color 7",
+   "type": "color",
+   "default": "#FFFFFF55",
+   "when": {
+    "palette": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "color8",
+   "label": "Color 8",
+   "type": "color",
+   "default": "#FFFFFFFF",
+   "when": {
+    "palette": [
+     9
+    ]
+   }
+  },
+  {
+   "id": "shades",
+   "label": "Include Shades",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "canonical": "com.alightcreative.effects.palettemap",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/palette-map.html"
+}

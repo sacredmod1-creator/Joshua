@@ -1,0 +1,35 @@
+{
+ "id": "noisedisplace",
+ "name": "Noise Displace",
+ "category": "distort",
+ "description": "Displaces pixels using smooth value noise that animates over time.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 30,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "id": "scale",
+   "label": "Noise Scale",
+   "type": "float",
+   "default": 100,
+   "min": 5,
+   "max": 400,
+   "step": 1
+  },
+  {
+   "id": "speed",
+   "label": "Animation Speed",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 5,
+   "step": 0.1
+  }
+ ]
+}

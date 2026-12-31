@@ -1,0 +1,391 @@
+{
+ "id": "hsl",
+ "name": "HSL",
+ "category": "color",
+ "since": "5.0.0",
+ "description": "Changes the hue, saturation and lightness of one color range at a time (reds, oranges, greens and so on) and leaves the other colors alone.",
+ "params": [
+  {
+   "id": "range",
+   "label": "Color",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Red",
+    "Orange",
+    "Yellow",
+    "Green",
+    "Cyan",
+    "Blue",
+    "Purple",
+    "Magenta"
+   ]
+  },
+  {
+   "id": "redHue",
+   "label": "Hue",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "redSaturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "redLightness",
+   "label": "Lightness",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "orangeHue",
+   "label": "Hue",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "orangeSaturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "orangeLightness",
+   "label": "Lightness",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "yellowHue",
+   "label": "Hue",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "yellowSaturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "yellowLightness",
+   "label": "Lightness",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "greenHue",
+   "label": "Hue",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "greenSaturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "greenLightness",
+   "label": "Lightness",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "cyanHue",
+   "label": "Hue",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "cyanSaturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "cyanLightness",
+   "label": "Lightness",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     4
+    ]
+   }
+  },
+  {
+   "id": "blueHue",
+   "label": "Hue",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "blueSaturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "blueLightness",
+   "label": "Lightness",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     5
+    ]
+   }
+  },
+  {
+   "id": "purpleHue",
+   "label": "Hue",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "purpleSaturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "purpleLightness",
+   "label": "Lightness",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     6
+    ]
+   }
+  },
+  {
+   "id": "magentaHue",
+   "label": "Hue",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "magentaSaturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "magentaLightness",
+   "label": "Lightness",
+   "type": "float",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 1,
+   "when": {
+    "range": [
+     7
+    ]
+   }
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "step": 0.01
+  },
+  {
+   "id": "opacity",
+   "label": "Opacity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "blend",
+   "label": "Blend",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen"
+   ]
+  }
+ ]
+}

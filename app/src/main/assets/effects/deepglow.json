@@ -1,0 +1,220 @@
+{
+ "id": "deepglow",
+ "name": "Deep Glow",
+ "category": "color",
+ "since": "5.0.0",
+ "description": "A rich, bright glow that spreads far: a hot core near the layer that fades smoothly into a wide, soft haze.",
+ "params": [
+  {
+   "id": "blur",
+   "label": "Radius",
+   "type": "float",
+   "default": 60,
+   "min": 0,
+   "max": 500,
+   "step": 0.1
+  },
+  {
+   "id": "exposure",
+   "label": "Exposure",
+   "type": "float",
+   "default": 0,
+   "min": -6,
+   "max": 6,
+   "step": 0.01,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "intensity",
+   "label": "Intensity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 10,
+   "step": 0.01,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "falloff",
+   "label": "Falloff",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.4,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "knee",
+   "label": "Threshold Softness",
+   "type": "float",
+   "default": 0.3,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "when": {
+    "style": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "opacity",
+   "label": "Glow Opacity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "original",
+   "label": "Original Opacity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "outside",
+   "label": "Outside Glow",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "saturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "vibrance",
+   "label": "Vibrance",
+   "type": "float",
+   "default": 0,
+   "min": -1,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "hue",
+   "label": "Hue Shift",
+   "type": "angle",
+   "default": 0,
+   "min": -360,
+   "max": 360,
+   "step": 1
+  },
+  {
+   "id": "tint",
+   "label": "Tint Color",
+   "type": "color",
+   "default": "#ffff8a3d"
+  },
+  {
+   "id": "tintAmount",
+   "label": "Tint",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "limit",
+   "label": "Threshold",
+   "type": "switch",
+   "default": false,
+   "when": {
+    "style": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "low",
+   "label": "Threshold Low",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "when": {
+    "limit": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "high",
+   "label": "Threshold High",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "when": {
+    "limit": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "softness",
+   "label": "Threshold Softness",
+   "type": "float",
+   "default": 0.1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "when": {
+    "limit": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "legacyDefault": 0
+  }
+ ]
+}

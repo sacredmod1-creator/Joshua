@@ -1,0 +1,168 @@
+{
+ "id": "fillbehind",
+ "name": "Fill Behind",
+ "category": "other",
+ "since": "3.0.0",
+ "description": "Fills the frame behind the layer with a blurred, zoomed copy of itself, the usual fix for a portrait video in a landscape project.",
+ "params": [
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.3,
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.01
+  },
+  {
+   "id": "feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.05,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001
+  },
+  {
+   "id": "saturation",
+   "label": "Saturation",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.005,
+   "unit": "relative-percent"
+  },
+  {
+   "id": "brightness",
+   "label": "Brightness",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "step": 0.01,
+   "unit": "relative-percent"
+  },
+  {
+   "id": "gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 9.99,
+   "step": 0.005
+  },
+  {
+   "id": "alpha",
+   "label": "BG Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "fgAlpha",
+   "label": "FG Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "tintColor",
+   "label": "Tint Color",
+   "type": "color",
+   "default": "#FFFF5566"
+  },
+  {
+   "id": "tintStrength",
+   "label": "Tint",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "edgeColor",
+   "label": "Edge Color",
+   "type": "color",
+   "default": "#FF000000"
+  },
+  {
+   "id": "edgeStrength",
+   "label": "Edge Strength",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "scanLines",
+   "label": "Scan Line Strength",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "scanLineCount",
+   "label": "Scan Line Count",
+   "type": "float",
+   "default": 720.0,
+   "min": 100.0,
+   "max": 2160.0,
+   "step": 1.0
+  },
+  {
+   "id": "fgOffset",
+   "label": "FG Offset",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fgScale",
+   "label": "FG Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 100.0,
+   "step": 0.01
+  },
+  {
+   "id": "bgOffset",
+   "label": "BG Offset",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bgScale",
+   "label": "BG Scale",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.01,
+   "max": 100.0,
+   "step": 0.01
+  }
+ ],
+ "canonical": "com.alightcreative.effects.fillbehind",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/other/fillbehind.html"
+}

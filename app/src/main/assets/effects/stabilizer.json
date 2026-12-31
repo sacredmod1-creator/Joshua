@@ -1,0 +1,21 @@
+{
+ "id": "stabilizer",
+ "name": "Stabilizer",
+ "category": "move",
+ "since": "5.4.0",
+ "description": "Analyze a video clip for camera shake and correct translation and rotation, cropping the edges. Higher levels smooth over more frames. Motion is measured again on reopen.",
+ "params": [
+  {
+   "id": "stabilization",
+   "label": "Stabilization",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Off",
+    "Low",
+    "Medium",
+    "High"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "sepia",
+ "name": "Sepia",
+ "category": "color",
+ "description": "Warm brown tones, like an old photograph.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  }
+ ]
+}

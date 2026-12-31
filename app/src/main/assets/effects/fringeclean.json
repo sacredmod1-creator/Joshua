@@ -1,0 +1,74 @@
+{
+ "id": "fringeclean",
+ "name": "Matte Fringe",
+ "category": "key",
+ "since": "4.3.0",
+ "description": "Blend the background hue into the inside edge of a matte, retaining brightness and up to three protected colors.",
+ "params": [
+  {
+   "id": "thickness",
+   "label": "Edge Size",
+   "type": "float",
+   "default": 5.0,
+   "min": 0.0,
+   "max": 200.0
+  },
+  {
+   "id": "feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "excludeColor1",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFDD7755"
+  },
+  {
+   "id": "threshold1",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.0002
+  },
+  {
+   "id": "excludeColor2",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFDD7755"
+  },
+  {
+   "id": "threshold2",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.0002
+  },
+  {
+   "id": "excludeColor3",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFDD7755"
+  },
+  {
+   "id": "threshold3",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.0002
+  }
+ ],
+ "canonical": "com.alightcreative.effects.mattefringe",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/matte/mattefringe.html"
+}

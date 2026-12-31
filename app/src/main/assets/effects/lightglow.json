@@ -1,0 +1,72 @@
+{
+ "id": "lightglow",
+ "name": "Light Glow",
+ "category": "color",
+ "description": "Adds a colored glow around the parts of the picture brighter than a threshold.",
+ "params": [
+  {
+   "id": "strength",
+   "label": "Diffusion",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.005
+  },
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.7,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001
+  },
+  {
+   "id": "intensity",
+   "label": "Intensity",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 5.0,
+   "step": 0.01
+  },
+  {
+   "id": "color",
+   "label": "Color",
+   "type": "color",
+   "default": "#FFFF5566"
+  },
+  {
+   "id": "blend",
+   "label": "Blend",
+   "type": "float",
+   "default": 0.25,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "halo",
+   "label": "Halo",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 5.0,
+   "step": 0.01
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 0.75,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.lightglow",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/lightglow.html"
+}

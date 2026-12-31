@@ -1,0 +1,65 @@
+{
+ "id": "blockdissolve",
+ "name": "Block Dissolve",
+ "category": "opacity",
+ "since": "3.0.0",
+ "description": "Removes random grid-aligned blocks from the layer. Animate Strength to take away more and more blocks.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.75,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.005
+  },
+  {
+   "id": "size",
+   "label": "Size",
+   "type": "float",
+   "default": 10.0,
+   "min": 1.0,
+   "max": 500.0,
+   "step": 1.0
+  },
+  {
+   "id": "stretch",
+   "label": "Stretch",
+   "type": "point",
+   "default": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 5.0,
+   "step": 0.01
+  },
+  {
+   "id": "fade",
+   "label": "Fade",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 0.5,
+   "step": 0.01
+  },
+  {
+   "id": "offset",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "canonical": "com.alightcreative.effects.checkerdissolve2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/opacity/checkerdissolve2.html"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "maskblur",
+ "name": "Mask Blur",
+ "category": "blur",
+ "since": "3.0.0",
+ "description": "Blurs the layers behind this one inside its shape; brighter parts of the layer blur more, so a gradient makes a tilt-shift.",
+ "params": [
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.35,
+   "min": 0,
+   "max": 1,
+   "step": 0.005
+  },
+  {
+   "id": "channel",
+   "label": "Channel",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Luminance",
+    "Red",
+    "Green",
+    "Blue",
+    "Alpha"
+   ]
+  }
+ ],
+ "canonical": "com.alightcreative.effects.maskblur",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/blur/maskblur.html"
+}

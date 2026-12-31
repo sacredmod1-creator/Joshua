@@ -1,0 +1,72 @@
+{
+ "id": "reorient360",
+ "name": "360º Reorient Sphere",
+ "aliases": [
+  "360° Reorient Sphere"
+ ],
+ "category": "distort",
+ "since": "3.0.0",
+ "description": "Turns a 360° panorama layer around inside its sphere, to level the horizon or change where the front is.",
+ "params": [
+  {
+   "id": "orient",
+   "label": "Orientation",
+   "type": "quaternion",
+   "default": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "min": -1,
+   "max": 1,
+   "step": 0.005
+  },
+  {
+   "id": "rotate",
+   "label": "Rotation",
+   "type": "xyz",
+   "default": [
+    0,
+    0,
+    0
+   ],
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "unit": "°"
+  },
+  {
+   "id": "yaw",
+   "label": "Yaw",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "hidden": true
+  },
+  {
+   "id": "pitch",
+   "label": "Pitch",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "hidden": true
+  },
+  {
+   "id": "roll",
+   "label": "Roll",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5,
+   "hidden": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.360-reorient-sphere",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/360-reorient-sphere.html"
+}

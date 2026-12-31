@@ -1,0 +1,19 @@
+{
+ "id": "blink",
+ "name": "Blink",
+ "category": "opacity",
+ "description": "Switches the layer on and off a number of times per second.",
+ "params": [
+  {
+   "id": "freq",
+   "label": "Frequency",
+   "type": "float",
+   "default": 2.0,
+   "min": 0.1,
+   "max": 16.0,
+   "unit": "hz"
+  }
+ ],
+ "canonical": "com.alightcreative.effects.blink2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/opacity/blink2.html"
+}

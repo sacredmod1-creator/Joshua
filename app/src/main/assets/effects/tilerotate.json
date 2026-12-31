@@ -1,0 +1,85 @@
+{
+ "id": "tilerotate",
+ "name": "Tile Rotate",
+ "category": "distort",
+ "since": "3.0.0",
+ "description": "Divides the layer into a grid of tiles and turns the picture inside every tile on its own.",
+ "params": [
+  {
+   "id": "rotation",
+   "label": "Rotation",
+   "type": "angle",
+   "default": 45.0,
+   "min": 0.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "unit": "angle"
+  },
+  {
+   "id": "position",
+   "label": "Offset",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "amount",
+   "label": "Count",
+   "type": "float",
+   "default": 10.0,
+   "min": 0.5,
+   "max": 200.0,
+   "step": 0.1
+  },
+  {
+   "id": "stretch",
+   "label": "Stretch",
+   "type": "point",
+   "default": [
+    1.0,
+    1.0
+   ],
+   "min": 0.01,
+   "max": 10.0,
+   "step": 0.01
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 3600.0,
+   "step": 0.5,
+   "unit": "angle"
+  },
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 10.0,
+   "step": 0.01
+  },
+  {
+   "id": "seed",
+   "label": "Seed",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 5.0,
+   "step": 0.01
+  },
+  {
+   "id": "screenSpace",
+   "label": "Screen Space",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "canonical": "com.alightcreative.effects.tilerotate2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/tilerotate2.html"
+}

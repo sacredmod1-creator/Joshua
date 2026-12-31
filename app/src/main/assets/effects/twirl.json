@@ -1,0 +1,37 @@
+{
+ "id": "twirl",
+ "name": "Swirl",
+ "category": "distort",
+ "description": "Rotate pixels around a point with the strongest twist near the center. Negative strengths reverse the direction.",
+ "params": [
+  {
+   "id": "centerPoint",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.1,
+   "min": -0.5,
+   "max": 0.5,
+   "step": 0.001
+  },
+  {
+   "id": "radius",
+   "label": "Radius",
+   "type": "float",
+   "default": 0.3,
+   "min": 0.0,
+   "max": 0.8,
+   "step": 0.01
+  }
+ ],
+ "canonical": "com.alightcreative.effects.swirl4",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/distort/swirl4.html"
+}

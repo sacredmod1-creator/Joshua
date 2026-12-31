@@ -1,0 +1,103 @@
+{
+ "id": "zoomstreaks",
+ "name": "Zoom Streaks",
+ "category": "blur",
+ "since": "3.0.0",
+ "description": "Makes streaks that shoot out from a point by scaling copies of the layer around it and keeping the brightest pixels. Average gives a zoom blur. R, G, B and A choose per channel whether the copies keep the lowest, highest or average value, or leave that channel alone.",
+ "params": [
+  {
+   "id": "centerPoint",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "strength",
+   "label": "Strength",
+   "type": "float",
+   "default": 0.15,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "bias",
+   "label": "Bias",
+   "type": "float",
+   "default": 0.0,
+   "min": -1.0,
+   "max": 1.0,
+   "unit": "percent",
+   "percent": true
+  },
+  {
+   "id": "adaptive",
+   "label": "Adaptive",
+   "type": "switch",
+   "default": true
+  },
+  {
+   "id": "rmode",
+   "label": "R",
+   "type": "choice",
+   "options": [
+    "Min",
+    "Max",
+    "Avg",
+    "Off"
+   ],
+   "default": 1
+  },
+  {
+   "id": "gmode",
+   "label": "G",
+   "type": "choice",
+   "options": [
+    "Min",
+    "Max",
+    "Avg",
+    "Off"
+   ],
+   "default": 1
+  },
+  {
+   "id": "bmode",
+   "label": "B",
+   "type": "choice",
+   "options": [
+    "Min",
+    "Max",
+    "Avg",
+    "Off"
+   ],
+   "default": 1
+  },
+  {
+   "id": "amode",
+   "label": "A",
+   "type": "choice",
+   "options": [
+    "Min",
+    "Max",
+    "Avg",
+    "Off"
+   ],
+   "default": 1
+  }
+ ],
+ "canonical": "com.alightcreative.effects.streaks-zoom",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/blur/streaks-zoom.html"
+}

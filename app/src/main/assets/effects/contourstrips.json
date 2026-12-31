@@ -1,0 +1,150 @@
+{
+ "id": "contourstrips",
+ "name": "Contour Strips",
+ "category": "procedural",
+ "since": "3.0.0",
+ "description": "Draws stacked paper strips whose height follows the layer's brightness or opacity, like a ridge-line landscape.",
+ "params": [
+  {
+   "id": "count",
+   "label": "Count",
+   "type": "float",
+   "default": 10,
+   "min": 0.5,
+   "max": 200,
+   "step": 0.1
+  },
+  {
+   "id": "height",
+   "label": "Height",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 15,
+   "step": 0.01
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 0.5
+  },
+  {
+   "id": "thickness",
+   "label": "Thickness",
+   "type": "float",
+   "default": 0.005,
+   "min": 0,
+   "max": 1,
+   "step": 0.001,
+   "legacyDefault": 0
+  },
+  {
+   "id": "phase",
+   "label": "Phase",
+   "type": "float",
+   "default": 0,
+   "min": -1000,
+   "max": 1000,
+   "step": 0.01
+  },
+  {
+   "id": "invert",
+   "label": "Invert",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "edgeColor",
+   "label": "Edge Color",
+   "type": "color",
+   "default": "#223355",
+   "legacyDefault": "#ffffff"
+  },
+  {
+   "id": "color1",
+   "label": "Color 1",
+   "type": "color",
+   "default": "#ff9933",
+   "legacyDefault": "#ffd23c"
+  },
+  {
+   "id": "color2",
+   "label": "Color 2",
+   "type": "color",
+   "default": "#aa3399",
+   "legacyDefault": "#ff3c78"
+  },
+  {
+   "id": "light",
+   "label": "Light Color",
+   "type": "color",
+   "default": "#ffffff"
+  },
+  {
+   "id": "lightAngle",
+   "label": "Light Angle",
+   "type": "angle",
+   "default": 0,
+   "min": 0,
+   "max": 3600,
+   "step": 0.5
+  },
+  {
+   "id": "map",
+   "label": "Height Map",
+   "type": "choice",
+   "default": 1,
+   "options": [
+    "Alpha",
+    "Luminance"
+   ]
+  },
+  {
+   "id": "mask",
+   "label": "Mask To Layer",
+   "type": "switch",
+   "default": true
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Classic",
+    "Stacked"
+   ]
+  },
+  {
+   "id": "alight",
+   "label": "Layout",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "when": {
+    "alight": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "strength",
+   "label": "Lighting Strength",
+   "type": "float",
+   "default": 0.3,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  }
+ ],
+ "canonical": "com.alightcreative.effects.contourstrips",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/procedural/contourstrips.html",
+ "affinity": "media"
+}

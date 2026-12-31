@@ -1,0 +1,30 @@
+{
+ "id": "spinblur",
+ "name": "Spin Blur",
+ "category": "blur",
+ "since": "3.0.0",
+ "description": "Blurs the layer in circles around a point, as if it were spinning.",
+ "params": [
+  {
+   "id": "centerPoint",
+   "label": "Center",
+   "type": "point",
+   "default": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "type": "angle",
+   "default": 5.0,
+   "min": 0.0,
+   "max": 60.0,
+   "step": 0.1,
+   "unit": "angle"
+  }
+ ],
+ "canonical": "com.alightcreative.effects.spinblur2",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/blur/spinblur2.html"
+}

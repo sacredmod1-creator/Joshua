@@ -1,0 +1,6 @@
+{
+  "name": "EmoMotion",
+  "description": "A native motion editor for animating layers, keyframes, easing curves, and visual effects frame by frame, with a Vercel MCP server tunnel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

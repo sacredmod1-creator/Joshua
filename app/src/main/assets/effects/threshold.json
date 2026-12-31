@@ -1,0 +1,43 @@
+{
+ "id": "threshold",
+ "name": "Threshold",
+ "category": "color",
+ "description": "Pure black and white, split at a brightness.",
+ "params": [
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "type": "float",
+   "default": 0.4,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "id": "feather",
+   "label": "Feather",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "id": "invert",
+   "label": "Invert",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "blendMode",
+   "label": "Blending Mode",
+   "type": "choice",
+   "options": [
+    "Normal",
+    "Multiply",
+    "Screen"
+   ],
+   "default": 0
+  }
+ ],
+ "canonical": "com.alightcreative.effects.threshold",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/color/threshold.html"
+}

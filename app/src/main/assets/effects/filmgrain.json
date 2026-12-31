@@ -1,0 +1,35 @@
+{
+ "id": "filmgrain",
+ "name": "Film Grain",
+ "category": "procedural",
+ "description": "Animated monochrome film grain with adjustable amount, grain size, and animation speed.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "grainSize",
+   "label": "Grain Size",
+   "type": "float",
+   "default": 4.0,
+   "min": 1.0,
+   "max": 8.0,
+   "step": 1.0
+  },
+  {
+   "id": "speed",
+   "label": "Speed",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 5.0,
+   "step": 0.1
+  }
+ ]
+}

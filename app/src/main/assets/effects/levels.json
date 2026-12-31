@@ -1,0 +1,53 @@
+{
+ "id": "levels",
+ "name": "Levels",
+ "category": "color",
+ "description": "Adjusts the levels of the image with input black/white points, gamma, and output black/white points.",
+ "params": [
+  {
+   "id": "inBlack",
+   "label": "Input Black",
+   "type": "float",
+   "default": 0.1,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "inWhite",
+   "label": "Input White",
+   "type": "float",
+   "default": 0.85,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "gamma",
+   "label": "Gamma",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.2,
+   "max": 5.0,
+   "step": 0.1
+  },
+  {
+   "id": "outBlack",
+   "label": "Output Black",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "outWhite",
+   "label": "Output White",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  }
+ ]
+}

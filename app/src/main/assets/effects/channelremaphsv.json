@@ -1,0 +1,71 @@
+{
+ "id": "channelremaphsv",
+ "name": "Channel Remap (HSV)",
+ "category": "other",
+ "since": "3.0.0",
+ "description": "Rebuilds hue, saturation, value and alpha from other channels of the layer.",
+ "params": [
+  {
+   "id": "hue",
+   "label": "H",
+   "type": "choice",
+   "options": [
+    "H",
+    "S",
+    "V",
+    "A",
+    "Luma (legacy)",
+    "0",
+    "1"
+   ],
+   "default": 0
+  },
+  {
+   "id": "sat",
+   "label": "S",
+   "type": "choice",
+   "options": [
+    "H",
+    "S",
+    "V",
+    "A",
+    "Luma (legacy)",
+    "0",
+    "1"
+   ],
+   "default": 1
+  },
+  {
+   "id": "val",
+   "label": "V",
+   "type": "choice",
+   "options": [
+    "H",
+    "S",
+    "V",
+    "A",
+    "Luma (legacy)",
+    "0",
+    "1"
+   ],
+   "default": 2
+  },
+  {
+   "id": "alpha",
+   "label": "A",
+   "type": "choice",
+   "options": [
+    "H",
+    "S",
+    "V",
+    "A",
+    "Luma (legacy)",
+    "0",
+    "1"
+   ],
+   "default": 3
+  }
+ ],
+ "canonical": "com.alightcreative.effects.channelmaphsv",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/other/channelmaphsv.html"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "tint",
+ "name": "Tint",
+ "category": "color",
+ "description": "Maps the picture's luminance between a shadow color and a highlight color with a blend amount.",
+ "params": [
+  {
+   "id": "amount",
+   "label": "Amount",
+   "type": "float",
+   "default": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01
+  },
+  {
+   "id": "shadowColor",
+   "label": "Shadow Color",
+   "type": "color",
+   "default": "#000000"
+  },
+  {
+   "id": "highlightColor",
+   "label": "Highlight Color",
+   "type": "color",
+   "default": "#FFFFFF"
+  }
+ ]
+}

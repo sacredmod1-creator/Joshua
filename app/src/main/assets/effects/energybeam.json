@@ -1,0 +1,256 @@
+{
+ "id": "energybeam",
+ "name": "Energy Beam",
+ "category": "procedural",
+ "since": "4.3.0",
+ "description": "Draws a glowing beam of light with a bright core and a soft halo between two points, and can wiggle and grow along its length.",
+ "params": [
+  {
+   "id": "from",
+   "label": "Start",
+   "type": "point",
+   "default": [
+    -150,
+    100
+   ],
+   "min": -4000,
+   "max": 4000,
+   "step": 0.01,
+   "pixels": true
+  },
+  {
+   "id": "to",
+   "label": "End",
+   "type": "point",
+   "default": [
+    150,
+    -100
+   ],
+   "min": -4000,
+   "max": 4000,
+   "step": 0.01,
+   "pixels": true
+  },
+  {
+   "id": "color",
+   "label": "Glow color",
+   "type": "color",
+   "default": "#ff4da6ff"
+  },
+  {
+   "id": "haloColor",
+   "label": "Halo color",
+   "type": "color",
+   "default": "#ff2b5cff"
+  },
+  {
+   "id": "width",
+   "label": "Width",
+   "type": "float",
+   "default": 6,
+   "min": 0.5,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "glow",
+   "label": "Glow",
+   "type": "float",
+   "default": 1.2,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "halo",
+   "label": "Halo",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "haloWidth",
+   "label": "Halo width",
+   "type": "float",
+   "default": 40,
+   "min": 0.01,
+   "max": 400,
+   "step": 0.01
+  },
+  {
+   "id": "progress",
+   "label": "Progress",
+   "type": "float",
+   "default": 1,
+   "min": -0.5,
+   "max": 1.5,
+   "step": 0.001
+  },
+  {
+   "id": "span",
+   "label": "Length",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.001
+  },
+  {
+   "id": "wiggle",
+   "label": "Wiggle",
+   "type": "float",
+   "default": 0.3,
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "frequency",
+   "label": "Frequency",
+   "type": "float",
+   "default": 6,
+   "min": 0.1,
+   "max": 100,
+   "step": 0.1
+  },
+  {
+   "id": "evolution",
+   "label": "Evolution",
+   "type": "float",
+   "default": 0,
+   "min": -1000,
+   "max": 1000,
+   "step": 0.01
+  },
+  {
+   "id": "opacity",
+   "label": "Opacity",
+   "type": "float",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "dim",
+   "label": "Dim background",
+   "type": "float",
+   "default": 0.4,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "blend",
+   "label": "Blend",
+   "type": "choice",
+   "options": [
+    "Add",
+    "Screen",
+    "Normal",
+    "Multiply"
+   ],
+   "default": 0
+  },
+  {
+   "id": "style",
+   "label": "Style",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Classic",
+    "Standard"
+   ],
+   "when": {
+    "style": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "color1",
+   "label": "Core Color",
+   "type": "color",
+   "default": "#FFFF77FF"
+  },
+  {
+   "id": "spread",
+   "label": "Spread",
+   "type": "float",
+   "default": 40.0,
+   "min": 0.01,
+   "max": 50.0,
+   "step": 0.01
+  },
+  {
+   "id": "blur",
+   "label": "Blur",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.01
+  },
+  {
+   "id": "fstr",
+   "label": "Flicker Strength",
+   "type": "float",
+   "default": 0.02,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "percent": true
+  },
+  {
+   "id": "freq",
+   "label": "Flicker Frequency",
+   "type": "float",
+   "default": 15.0,
+   "min": 0.05,
+   "max": 20.0,
+   "step": 0.01
+  },
+  {
+   "id": "vstr",
+   "label": "Variation Strength",
+   "type": "float",
+   "default": 0.02,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.001,
+   "percent": true
+  },
+  {
+   "id": "vfreq",
+   "label": "Variation Frequency",
+   "type": "float",
+   "default": 30.0,
+   "min": 0.05,
+   "max": 120.0,
+   "step": 0.01
+  },
+  {
+   "id": "vphase",
+   "label": "Variation Phase",
+   "type": "float",
+   "default": 0.0,
+   "min": -999.0,
+   "max": 999.0,
+   "step": 0.1
+  },
+  {
+   "id": "randness",
+   "label": "Randomness",
+   "type": "float",
+   "default": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.01,
+   "percent": true
+  }
+ ],
+ "canonical": "com.alightcreative.effects.energybeam",
+ "documentation": "https://kuchingneko28.github.io/alight-motion-docs/effects/procedural/energybeam.html"
+}
