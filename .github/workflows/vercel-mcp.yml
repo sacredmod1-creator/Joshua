@@ -1,0 +1,81 @@
+name: Vercel MCP Server (emomotion.vercel.app)
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "vercel-mcp/**"
+      - ".github/workflows/vercel-mcp.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "vercel-mcp/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-mcp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-deploy:
+    name: Validate config.json & Deploy Vercel
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: vercel-mcp
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate config.json and vercel.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const cfg = JSON.parse(fs.readFileSync("config.json", "utf8"));
+            if (!cfg.server || !cfg.server.domain) throw new Error("Missing server.domain in config.json");
+            if (!cfg.app || !Number.isInteger(cfg.app.latestVersionCode) || cfg.app.latestVersionCode < 1) {
+              throw new Error("Invalid app.latestVersionCode in config.json");
+            }
+            for (const urlKey of ["downloadUrl", "facebookUrl"]) {
+              const u = new URL(cfg.app[urlKey]);
+              if (u.protocol !== "https:") throw new Error(`config.json app.${urlKey} must use https://`);
+            }
+            JSON.parse(fs.readFileSync("vercel.json", "utf8"));
+            console.log("Validated config.json for", cfg.server.domain, "v" + cfg.app.latestVersionName, "(" + cfg.app.latestVersionCode + ")");
+          '
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Deploy to Vercel Production
+        if: github.event_name != 'pull_request'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::notice::Skipping automatic Vercel deploy — set VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID in GitHub repository secrets to auto-publish to emomotion.vercel.app."
+            exit 0
+          fi
+          npx vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx vercel@latest build --prod --token="$VERCEL_TOKEN"
+          npx vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"

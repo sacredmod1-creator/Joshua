@@ -19,6 +19,12 @@ A native Android motion editor built with **Kotlin** and **Jetpack Compose (Mate
   - Optional shared Bearer token auth (`EMOMOTION_TUNNEL_TOKEN`) and optional Upstash Redis persistence for multi-region serverless cold starts.
   - See `vercel-mcp/README.md` for deployment steps.
 
+## GitHub Actions Workflows (`.github/workflows/`)
+
+- **`android-build.yml`**: Builds the EmoMotion debug APK on pushes/PRs and uploads it as an artifact.
+- **`vercel-mcp.yml`**: Validates `vercel-mcp/config.json`, runs TypeScript typecheck, and deploys to `emomotion.vercel.app` when `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` secrets are set.
+- **`release.yml`**: On `v*` tag push (or manual run), builds Debug & Release APKs with `SHA256SUMS.txt`, creates a GitHub Release, and deploys the updated Vercel MCP & update server.
+
 ## Notes
 
 - **Video/GIF Export & Audio**: Native MP4/GIF hardware encoding and audio track mixing are not yet implemented; project sharing exports portable JSON.
